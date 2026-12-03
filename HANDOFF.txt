@@ -39,20 +39,22 @@ KEYWORDS: rules, invariants, public repo, service key, mt_ prefix, secrets, own 
 
 ════════════════════════════════════════════════════════════
 §1  ARCHITECTURE & DEPLOY
-KEYWORDS: GitHub Pages, static, no build, Supabase, project ref, deploy, sw.js, service worker, manifest, Open-Meteo, icons
+KEYWORDS: GitHub Pages, static, no build, Supabase, project ref, deploy, sw.js, service worker, manifest, Open-Meteo, icons, Wikimedia Commons
 ════════════════════════════════════════════════════════════
 - index.html is the whole app: no framework, no build, no dependencies.
   GitHub Pages serves main as-is; deploy = push to main (`ship`).
 - Alongside it: sw.js (service worker), manifest.webmanifest, and the
   icon PNGs made by tools/icon.mjs (§8 (Look & Feel)).
 - sw.js saves the page, manifest and icons on install, then is network
-  first for this site and Google Fonts, falling back to
-  the cached copy after 5s or offline, so the home-screen app opens with
-  no signal. It never touches Supabase or Open-Meteo. Bump CACHE only to
-  throw away old copies.
+  first for this site, Google Fonts and the wombat photos on
+  upload.wikimedia.org, falling back to the cached copy after 5s or
+  offline, so the home-screen app opens with no signal. It never
+  touches Supabase or Open-Meteo. Bump CACHE only to throw away old
+  copies.
 - Outside requests: Supabase, Google Fonts (Caudex, Nunito; Georgia and
-  the system font show without them) and Open-Meteo for air pressure
-  (no key; §10 (Stats & Pressure)).
+  the system font show without them), Open-Meteo for air pressure
+  (no key; §10 (Stats & Pressure)) and Wikimedia Commons for the wombat
+  photos (§8 (Look & Feel)).
 - Supabase project iyojwrkfqcxpwdoigmuz (shared, see §0). The page calls
   PostgREST RPCs directly through SB.rpc.
 
@@ -185,8 +187,8 @@ KEYWORDS: bolitho, projects.lua, prefix, migraine-tracker, app-kit, github-perso
   bolitho. For the same reason index.html is never regenerated whole:
   big changes come as hunks that leave CONFIG alone.
 - tools/icon.mjs (node, no dependencies) redraws icon-180/192/512.png
-  from the same shapes as wombat(); run it from the repo root and
-  commit the PNGs.
+  from its own drawn wombat (the in-app wombats are photos, §8 (Look &
+  Feel)); run it from the repo root and commit the PNGs.
 - Git: ~/migraine-tracker, remote git@github-personal:Blunderwin/migraine-tracker.git.
   ~/.gitconfig includeIf for ~/migraine-tracker/ loads the personal identity.
   main was pushed first so it's GitHub's default branch; work happens on
@@ -211,7 +213,7 @@ KEYWORDS: todo
 
 ════════════════════════════════════════════════════════════
 §8  LOOK & FEEL
-KEYWORDS: theme, tokens, dark only, purple, --purple, --lilac, --acc, --on-acc, --chrome, --wash, --rail, --c-mig, --c-head, --c-para, --c-sumi, item colours, Caudex, Nunito, gcard, ghead, static, gquick, gbody, tag, dtile, dateTile, big, pill, trig, nav, bottom tabs, seg, pick, chips, sheet, fhead, toast, banner, --tap, wombat, icon, hover, reduced motion
+KEYWORDS: theme, tokens, dark only, purple, --purple, --lilac, --acc, --on-acc, --chrome, --wash, --rail, --c-mig, --c-head, --c-para, --c-sumi, item colours, Caudex, Nunito, gcard, ghead, static, gquick, gbody, tag, dtile, dateTile, big, pill, trig, nav, bottom tabs, seg, pick, chips, sheet, fhead, toast, banner, --tap, wombat, WOMBATS, photo credits, icon, hover, reduced motion
 ════════════════════════════════════════════════════════════
 - Dark only, purple motif: tokens on :root with color-scheme dark and no
   light set. --purple is the accent (--acc), --lilac for text and lines
@@ -245,9 +247,17 @@ KEYWORDS: theme, tokens, dark only, purple, --purple, --lilac, --acc, --on-acc, 
 - Charts (Stats, pressure): thin lines and 4px-rounded bars, recessive
   grid, a .legend for two or more series, a .readout line that a tap
   fills, and a table behind "Show as a table" for the 12-month chart.
-- Wombats: wombat(size, "happy" | "sleepy") draws one SVG; it is in the
-  header, sign-in, empty states, the sleep card and the daily wombat
-  fact (FACTS). The app icon is the same wombat on --chrome-ish purple.
+- Wombats: real photos of wild Tasmanian wombats from Wikimedia Commons,
+  listed in WOMBATS (happy = awake, sleepy = lying down) with each
+  photo's crop focus, author and licence. wombat(size, mood) returns a
+  round img; the photo is picked from size plus the day, so each spot
+  keeps its wombat all day and they change daily. Used in the header,
+  sign-in, empty states, the sleep card and the daily wombat fact
+  (FACTS). The account sheet credits every photo (CC BY / BY-SA need
+  it); any new photo needs a credit too. sw.js caches them for offline;
+  until one loads the circle is plain brown. The app icon is still the
+  drawn wombat (tools/icon.mjs) on --chrome-ish purple.
+  History: until 2026-12 the in-app wombats were drawn SVGs.
 - Sheet: bottom sheet with .fhead (title left, Cancel or Close right).
   Only the account sheet closes on a backdrop tap; the others need
   Cancel, so a stray tap never loses a draft. Toast above the tab bar,

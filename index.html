@@ -145,7 +145,8 @@ input::-webkit-date-and-time-value{text-align:left}
 .sleep.done > span{flex:1}
 .womb{display:flex;align-items:center;gap:12px;padding:14px;margin-top:16px;border-radius:var(--r);background:color-mix(in srgb,var(--purple) 9%,var(--card));border:1px solid color-mix(in srgb,var(--purple) 22%,transparent);font-size:13.5px}
 .womb b{display:block;font:700 15px/1.3 var(--disp);color:var(--lilac)}
-.wombat{flex:none;display:block}
+.wombat{flex:none;display:block;border-radius:50%;object-fit:cover;background:#4d382b}
+.credits a{color:var(--lilac)}
 
 /* Expandable card */
 .gcard{--rail:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;box-shadow:inset 3px 0 0 var(--rail),var(--shadow)}
@@ -470,12 +471,27 @@ const ICON = {
 const icoBtn = (act, icon, label, cls = "", data = "") =>
   `<button class="btn sm ico${cls}" data-act="${act}" ${data} title="${esc(label)}" aria-label="${esc(label)}">${ICON[icon]}</button>`;
 
-// The same wombat as tools/icon.mjs draws for the app icon.
+// Wild Tasmanian wombats from Wikimedia Commons, credited in the account sheet.
+const WB = "https://upload.wikimedia.org/wikipedia/commons/";
+const WOMBATS = {
+  happy: [
+    { f:"8/83/Common_wombat_%28Vombatus_ursinus_tasmaniensis%29_juvenile_Maria_Island.jpg", pos:"62% 55%", by:"Charles J. Sharp", lic:"CC BY-SA 4.0" },
+    { f:"8/87/Common_wombat_%28Vombatus_ursinus%29_female_with_juvenile_Maria_Island_2.jpg", pos:"72% 42%", by:"Charles J. Sharp", lic:"CC BY-SA 4.0" },
+    { f:"c/c0/Wombat%2C_Tasmania_%2831572587623%29.jpg", pos:"45% 40%", by:"Steven Penton", lic:"CC BY 2.0" },
+    { f:"8/89/Common_Wombat_%28Vombatus_ursinus_tasmaniensis%29.jpg", pos:"52% 60%", by:"JKMelville", lic:"CC BY-SA 3.0", full:true },
+    { f:"e/ee/Vombatus_ursinus_-Tasmania%2C_Australia_-front-8.jpg", pos:"52% 60%", by:"GregTheBusker", lic:"CC BY 2.0" }
+  ],
+  sleepy: [
+    { f:"5/56/Common_wombat_%28Vombatus_ursinus_tasmaniensis%29_female_with_juvenile_Maria_Island.jpg", pos:"80% 65%", by:"Charles J. Sharp", lic:"CC BY-SA 4.0" },
+    { f:"4/4f/Common_wombat_%28Vombatus_ursinus%29_Maria_Island.jpg", pos:"64% 60%", by:"Charles J. Sharp", lic:"CC BY-SA 4.0" }
+  ]
+};
+const wName = w => w.f.split("/")[2];
+const wSrc = w => w.full ? WB + w.f : `${WB}thumb/${w.f}/500px-${wName(w)}`;
 function wombat(size = 48, mood = "happy"){
-  const eyes = mood === "sleepy"
-    ? `<path d="M31 48q5 4 10 0M59 48q5 4 10 0" stroke="#1d1512" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-    : `<circle cx="36" cy="47" r="4" fill="#1d1512"/><circle cx="64" cy="47" r="4" fill="#1d1512"/><circle cx="37.4" cy="45.6" r="1.3" fill="#fff"/><circle cx="65.4" cy="45.6" r="1.3" fill="#fff"/>`;
-  return `<svg class="wombat" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><ellipse cx="50" cy="98" rx="40" ry="16" fill="#6e5240"/><circle cx="24" cy="30" r="11" fill="#6e5240"/><circle cx="76" cy="30" r="11" fill="#6e5240"/><circle cx="24" cy="31" r="6" fill="#4d382b"/><circle cx="76" cy="31" r="6" fill="#4d382b"/><ellipse cx="50" cy="55" rx="35" ry="31" fill="#8a6a50"/><ellipse cx="50" cy="68" rx="21" ry="16" fill="#a8896b"/><circle cx="29" cy="64" r="5" fill="#e79bb0" opacity=".45"/><circle cx="71" cy="64" r="5" fill="#e79bb0" opacity=".45"/><ellipse cx="50" cy="61" rx="13" ry="9" fill="#2b211c"/><ellipse cx="45.5" cy="58.5" rx="3" ry="1.6" fill="#5a4a42"/>${eyes}<path d="M44 71a10 10 0 0 0 12 0" stroke="#4d382b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+  const list = WOMBATS[mood] || WOMBATS.happy;
+  const w = list[(size + Math.floor(Date.now() / 864e5)) % list.length];
+  return `<img class="wombat" src="${wSrc(w)}" width="${size}" height="${size}" alt="" style="object-position:${w.pos}">`;
 }
 
 // A toast can carry actions such as Undo: [[label, fn], ...].
@@ -1112,6 +1128,7 @@ const SHEETS = {
         <button class="btn primary">Add and make a code</button>
       </form>`;
     }
+    h += `<h3 class="ghd">Wombat photos</h3><p class="mute small credits">${[...WOMBATS.happy, ...WOMBATS.sleepy].map(w => `<a href="https://commons.wikimedia.org/wiki/File:${wName(w)}" target="_blank" rel="noopener">${esc(w.by)}</a> (${w.lic})`).join(" · ")}, via Wikimedia Commons.</p>`;
     return h + `<button class="btn danger wide" data-act="signout">Sign out</button>`;
   },
 

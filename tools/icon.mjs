@@ -8,7 +8,7 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const BG = hex("#3b2466");
 const e = (cx, cy, rx, ry, c, a = 1) => ({ t:"e", cx, cy, rx, ry, c:hex(c), a });
 
-// Painted in order on a 100 x 100 square: the same wombat as wombat() in index.html.
+// Painted in order on a 100 x 100 square. In-app wombats are photos; the icon stays drawn.
 const SHAPES = [
   e(50, 98, 40, 16, "#6e5240"),
   e(24, 30, 11, 11, "#6e5240"), e(76, 30, 11, 11, "#6e5240"),
