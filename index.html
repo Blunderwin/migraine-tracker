@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Migraine Tracker</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1a1b1e" media="(prefers-color-scheme: dark)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Migraine Tracker" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Nunito:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1c1d1f; --mute:#6b6f76;
+  --line:rgba(28,29,31,.09); --line2:rgba(28,29,31,.2); --wash:rgba(28,29,31,.035);
+  --red:#c8102e; --sea:#1f6f8b; --plum:#6a4c93; --gold:#e8b52c; --gold-ink:#8a6200;
+  --acc:var(--sea); --on-acc:#fff;
+  --ok:#2f7d4f; --warn:#b7791f; --bad:#b3261e; --alert:#d50f25; --void:#8a8f98; --tile:#f1efea;
+  --chrome:#1c1d1f; --on-chrome:#f6f5f2;
+  --shadow:0 1px 3px rgba(28,29,31,.06);
+  --shadow-lg:0 12px 40px rgba(28,29,31,.18);
+  --disp:"Caudex",Georgia,"Times New Roman",serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,Menlo,monospace;
+  --r:12px; --r-sm:8px; --tap:44px; --ease:cubic-bezier(.32,.72,.35,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111214; --card:#1a1b1e; --ink:#ececec; --mute:#9aa0a8;
+    --line:rgba(236,236,236,.09); --line2:rgba(236,236,236,.2); --wash:rgba(236,236,236,.04);
+    --red:#e0485c; --sea:#4fa3c0; --plum:#b39ddb; --gold:#f0c04a; --gold-ink:#f0c04a; --on-acc:#111214;
+    --ok:#5fb27f; --warn:#d9a13a; --bad:#e0645a; --void:#7d828a; --tile:#e8e8ea;
+    --chrome:#1a1b1e; --on-chrome:#ececec;
+    --shadow:0 1px 3px rgba(0,0,0,.45);
+    --shadow-lg:0 12px 40px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 15px/1.5 var(--body);
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none !important}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:var(--chrome);color:var(--on-chrome);border-bottom:2px solid var(--acc);padding-top:env(safe-area-inset-top)}
+.toprow{display:flex;align-items:center;gap:12px;height:52px}
+.toprow h1{flex:1;margin:0;font:700 20px/1 var(--disp);letter-spacing:.01em}
+.chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:var(--r-sm);min-height:var(--tap);padding:0 14px;font-size:14px;font-weight:600;transition:background .15s var(--ease)}
+.tabs{display:flex;gap:2px;padding:2px;margin:0 0 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-sm)}
+.tabs button{flex:1;border:0;background:none;min-height:var(--tap);padding:0 8px;border-radius:6px;color:color-mix(in srgb,var(--on-chrome) 60%,transparent);font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease)}
+.tabs button.on{background:rgba(255,255,255,.12);color:var(--on-chrome)}
+
+/* Common */
+.banner{margin:12px 0 0;padding:10px 14px;border-radius:var(--r-sm);font-size:13px;
+        background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);box-shadow:inset 3px 0 0 var(--warn)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.small{font-size:12.5px} .mute{color:var(--mute)} .mono{font-family:var(--mono)}
+.empty{color:var(--mute);text-align:center;padding:32px 0;font-style:italic}
+.flag{font-size:12px;color:var(--mute)}
+.flag.bad{color:var(--bad);font-weight:600}
+.meta{font-size:12px;font-weight:400;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
+     border:1px solid var(--line2);background:var(--card);border-radius:var(--r-sm);padding:0 16px;font-size:14px;font-weight:600;color:inherit;text-decoration:none;white-space:nowrap;
+     transition:background .15s var(--ease),border-color .15s var(--ease),opacity .15s var(--ease)}
+.btn.sm{padding:0 12px;font-size:13.5px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mute)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.btn.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.btn.wide{width:100%;margin-top:18px}
+.btn.ico{width:34px;padding:0;flex:none}
+.btn.ico svg{width:18px;height:18px}
+.btn:active{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.btn.ghost:active{background:var(--wash)}
+.btn.primary:active{background:color-mix(in srgb,var(--acc) 85%,#000)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{border:0;background:none;color:var(--acc);min-height:var(--tap);padding:10px 0;font-size:14px;font-weight:600}
+
+/* Forms */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:12px}
+.form{display:grid;gap:12px;margin:12px 0}
+.form label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.form h2{margin:0 0 2px;font:700 22px/1.2 var(--disp)}
+.form strong{font:700 18px/1.25 var(--disp)}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flabel{font-size:12.5px;font-weight:600;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.login{margin-top:40px;padding:24px 20px;box-shadow:inset 0 3px 0 var(--acc),var(--shadow)}
+.login input[name=pin]{font:700 28px/1 var(--mono);letter-spacing:.5em;text-align:center;padding-left:.5em}
+input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-sm);padding:8px 12px;min-width:0;width:100%;min-height:var(--tap);font-size:16px;font-weight:400;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.8}
+textarea{resize:vertical;min-height:96px;line-height:1.45}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block}
+input::-webkit-date-and-time-value{text-align:left}
+.search input{-webkit-appearance:none;appearance:none;padding:10px 16px 10px 42px;border-radius:999px;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px 50%/18px}
+
+/* Segmented control and pick buttons */
+.seg{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--line);background:none;min-height:var(--tap);padding:0 12px;font-size:13.5px;font-weight:600;color:var(--mute);transition:background .15s var(--ease),color .15s var(--ease)}
+.seg button:first-child{border-left:0}
+.seg button.on{color:var(--on-acc);background:var(--acc)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:var(--tap);padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.pick button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+
+/* Name box with dropdown */
+.hold{position:relative;display:grid;gap:6px;min-width:0}
+.sugg{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:4;max-height:232px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-sm);box-shadow:var(--shadow-lg)}
+.opt{display:flex;align-items:center;width:100%;min-height:var(--tap);padding:0 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:15px}
+.opt:last-child{border-bottom:0}
+.opt:active{background:var(--wash)}
+.opt.add{color:var(--acc);font-weight:600}
+
+/* Expandable card */
+.gcard{--rail:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;box-shadow:inset 3px 0 0 var(--rail),var(--shadow)}
+.gcard.hi{background:color-mix(in srgb,var(--rail) 6%,var(--card));border-color:color-mix(in srgb,var(--rail) 55%,transparent)}
+.gcard.tbc{border-style:dashed;border-color:var(--line2)}
+.gcard.past{opacity:.7}
+.gcard.past:focus-within{opacity:1}
+.ghead{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;border:0;background:none;padding:16px 16px 16px 19px}
+.ghead::after{content:"";flex:none;align-self:center;width:28px;height:28px;border-radius:50%;
+  background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat 50%/16px;
+  transition:transform .15s var(--ease)}
+.ghead[aria-expanded="true"]::after{transform:rotate(180deg)}
+.gmain{flex:1;min-width:0;display:grid;gap:3px}
+.title{font:700 19px/1.2 var(--disp)}
+.when{font-size:14px;font-weight:600}
+.tile{flex:none;width:48px;height:48px;border-radius:var(--r-sm);background:var(--tile);display:grid;place-items:center;font-weight:700;font-size:12.5px;letter-spacing:.03em;color:#55595f}
+.dtile{flex:none;width:52px;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 0 9px;border-radius:var(--r-sm);
+       background:color-mix(in srgb,var(--rail,var(--acc)) 10%,var(--card));color:var(--rail,var(--acc));font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}
+.dtile b{font:700 26px/1 var(--disp);color:var(--ink);letter-spacing:0}
+.dtile.span{width:auto;min-width:52px;padding:8px 7px 9px;white-space:nowrap}
+.dtile.span b{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--rail,var(--acc)) 12%,var(--card));color:var(--rail,var(--acc))}
+.tag.soft{background:var(--wash);color:var(--mute)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
+.tag.solid{background:var(--ink);color:var(--card)}
+.goers{display:grid;gap:3px;margin-top:8px}
+.names{display:flex;align-items:baseline;gap:8px;font-size:13.5px;overflow-wrap:anywhere}
+.names .kind{flex:none;min-width:3.6em;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rail,var(--acc))}
+.gquick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px 19px}
+.gbody{display:grid;gap:10px;border-top:1px solid var(--line);padding:12px 16px 14px 19px}
+.gbody p{margin:0}
+
+/* Comments, questions and alerts */
+.gnotes{display:grid;align-content:start;gap:6px;min-width:0;padding:10px 16px 12px 19px;border-top:1px solid var(--line)}
+.gnotes.peek{cursor:pointer}
+.note{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.note.k-question{padding-left:8px;box-shadow:inset 2px 0 0 var(--sea)}
+.note.k-alert{padding:6px 10px;border-radius:var(--r-sm);background:var(--alert);color:#fff;font-weight:600}
+.nk{grid-column:1;margin-right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.k-question .nk{color:var(--sea)}
+.k-alert .nk{color:#fff}
+.k-alert .nk::before{content:"!";display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:50%;background:#fff;color:var(--alert);font-size:11px;letter-spacing:0;vertical-align:1px}
+.nbody{grid-column:2;min-width:0}
+.peek .nbody{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nby{grid-column:2;font-size:11px;font-weight:400;color:var(--mute)}
+.k-alert .nby,.k-alert .btn.ghost{color:rgba(255,255,255,.85)}
+.note .btn{grid-column:3;grid-row:1 / span 2;align-self:center;margin:-12px -12px -12px 0}
+.more{font-size:12px;font-weight:700;color:var(--acc)}
+.cmts{border-top:1px solid var(--line);padding:12px 16px 14px 19px}
+.gnotes + .cmts{border-top:0;padding-top:0}
+.cform{display:grid;gap:8px}
+.cform .seg{justify-self:start}
+.crow{display:flex;gap:6px}
+.crow .btn{flex:none}
+
+/* Lists */
+.ghd{display:flex;align-items:center;gap:10px;margin:24px 2px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ghd::after{content:"";flex:1;height:1px;background:var(--line2)}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.iname{flex:1;min-width:0;display:grid;text-align:left;border:0;background:none;padding:2px 0;font-weight:600}
+
+/* Sheet + toast */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{background:var(--bg);width:100%;max-width:520px;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;
+            padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;
+       background:var(--chrome);color:var(--on-chrome);border:1px solid rgba(255,255,255,.1);padding:11px 18px;border-radius:var(--r-sm);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);
+       max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+#toast.show{opacity:1}
+
+@media (max-width:520px){
+  .ghead{padding-right:12px}
+  .tile{width:40px;height:40px}
+}
+@media (hover:hover){
+  .btn:hover:not(:disabled),.linkbtn:hover{opacity:.86}
+  .chip:hover{background:rgba(255,255,255,.12)}
+  .tabs button:not(.on):hover{color:var(--on-chrome)}
+  .seg button:not(.on):hover,.pick button:not(.on):hover,.opt:hover{background:var(--wash)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap toprow">
+    <h1>Migraine Tracker</h1>
+    <button id="who" class="chip" data-act="who" hidden></button>
+  </div>
+  <div class="wrap"><nav id="tabs" class="tabs" hidden></nav></div>
+</header>
+<main id="view" class="wrap"></main>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   Migraine Tracker
+   Single file, no build step, served as-is by GitHub Pages.
+   Started from app-kit.
+
+   Every read and write is an RPC that carries the signed-in member's
+   id and four-digit code; the tables themselves are closed to the
+   public key (auth.sql). The last good load is mirrored in
+   localStorage so the app opens offline, read-only.
+
+   Design notes live in HANDOFF.txt.
+   ================================================================ */
+
+/* ---------- 1. Config + storage ---------- */
+const CONFIG = {
+  url: "https://iyojwrkfqcxpwdoigmuz.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5b2p3cmtmcWN4cHdkb2lnbXV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2Mzc1NTQsImV4cCI6MjA5ODIxMzU1NH0.rtduCfAYXYc2GtUZIE2TXKYKYzSp429y-IakQ5t43YE"
+};
+const P = "mt_";
+// true: sign in with a four-digit code (auth.sql). false: no sign-in (open.sql).
+const SIGN_IN = true;
+
+const mem = new Map();
+const LS = {
+  get(k){ try { return localStorage.getItem(k); } catch { return mem.get(k) ?? null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch { mem.set(k,v); } },
+  del(k){ try { localStorage.removeItem(k); } catch { mem.delete(k); } },
+  json(k,fb){ const r=this.get(k); if(!r) return fb; try{ return JSON.parse(r); }catch{ this.del(k); return fb; } }
+};
+const K = { me:P+"me", pin:P+"pin", cache:P+"cache", cacheAt:P+"cache_at", tab:P+"tab" };
+
+const SB = {
+  async rpc(fn, args){
+    const k = CONFIG.anonKey;
+    const res = await fetch(CONFIG.url + "/rest/v1/rpc/" + fn, {
+      method:"POST",
+      headers:{ apikey:k, ...(k.startsWith("eyJ") ? { Authorization:`Bearer ${k}` } : {}), "Content-Type":"application/json" },
+      body:JSON.stringify(args)
+    });
+    const text = await res.text();
+    if(!res.ok){
+      let body = {}; try { body = JSON.parse(text); } catch {}
+      const err = new Error(body.message || ("HTTP " + res.status));
+      err.code = body.code; err.status = res.status;
+      throw err;
+    }
+    return text ? JSON.parse(text) : null;
+  }
+};
+
+/* ---------- 2. Constants + utilities ---------- */
+// Each tab: [id, label, accent]. Accent is a colour token: red, sea, plum or gold.
+// Every id needs a render function in VIEWS (section 4).
+const TABS = [["home", "Home", "sea"]];
+
+const $  = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sameName = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+function uniqNames(list){
+  const m = new Map();
+  for(const n of list){ const t = String(n || "").trim(); if(t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t); }
+  return [...m.values()].sort((a,b) => a.localeCompare(b));
+}
+
+const TZ = "Europe/London";
+const fmtShort = iso => new Intl.DateTimeFormat("en-GB",{ timeZone:TZ, day:"numeric", month:"short" }).format(new Date(iso));
+function ago(iso){
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if(m < 1) return "just now";
+  if(m < 60) return m + " min ago";
+  if(m < 48*60) return Math.round(m/60) + " h ago";
+  return fmtShort(iso);
+}
+// London wall-clock parts for an instant; wall is that wall time read as UTC.
+function londonParts(ms){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{ timeZone:TZ, hourCycle:"h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return { date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`, wall:Date.UTC(+p.year, p.month-1, +p.day, +p.hour, +p.minute) };
+}
+const dayParts = date => Object.fromEntries(new Intl.DateTimeFormat("en-GB",{ timeZone:"UTC", weekday:"short", day:"numeric", month:"short" })
+  .formatToParts(new Date(date + "T00:00:00Z")).map(x => [x.type, x.value]));
+// Date tile for a London date, or a range of them.
+function dateTile(first, last){
+  const a = dayParts(first);
+  if(!last || last === first) return `<span class="dtile">${esc(a.weekday)}<b>${esc(a.day)}</b>${esc(a.month)}</span>`;
+  const b = dayParts(last);
+  return `<span class="dtile span">${esc(a.weekday)}–${esc(b.weekday)}<b>${esc(a.day)}–${esc(b.day)}</b>${esc(a.month === b.month ? a.month : a.month + "–" + b.month)}</span>`;
+}
+
+const svgIco = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  save: svgIco(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+  restore: svgIco(`<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`),
+  clear: svgIco(`<path d="M18 6L6 18M6 6l12 12"/>`),
+  remove: svgIco(`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>`)
+};
+const icoBtn = (act, icon, label, cls = "", data = "") =>
+  `<button class="btn sm ico${cls}" data-act="${act}" ${data} title="${esc(label)}" aria-label="${esc(label)}">${ICON[icon]}</button>`;
+
+let toastTimer;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3500);
+}
+function friendly(e){
+  if(e.code === "P0004") return e.message;
+  if(!e.status) return "No connection: nothing was saved.";
+  return "Couldn't save: " + e.message;
+}
+const typing = () => { const a = document.activeElement; return !!a && a.matches("input,select,textarea") && !!a.closest("#view,#sheet"); };
+
+// Trigram similarity, the same idea as Postgres pg_trgm: each word is
+// padded and cut into three-letter pieces, and the score is the share
+// of pieces two strings have in common. Copes with typos and partial
+// words; a plain substring match always counts.
+function grams(s){
+  const set = new Set();
+  for(const w of s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)){
+    const p = "  " + w + " ";
+    for(let i = 0; i < p.length - 2; i++) set.add(p.slice(i, i+3));
+  }
+  return set;
+}
+function sim(a, b){
+  const A = grams(a), B = grams(b);
+  if(!A.size || !B.size) return 0;
+  let n = 0; for(const g of A) if(B.has(g)) n++;
+  return n / (A.size + B.size - n);
+}
+function score(q, name){
+  const ql = q.toLowerCase().trim(), nl = name.toLowerCase();
+  if(nl.includes(ql)) return 1;
+  return Math.max(sim(ql, nl), ...nl.split(/[^a-z0-9]+/).filter(Boolean).map(w => sim(ql, w)));
+}
+
+// Name boxes: an input with data-suggest="<pool>" inside a .hold gets a
+// dropdown. SUGGEST gives the pool's names in their preferred order;
+// ONPICK runs after a row is tapped.
+const SUGGEST = { members: () => state.data?.members || [] };
+const ONPICK = { members: (inp, name) => toast(name + " picked.") };
+
+function suggest(inp){
+  const q = inp.value.trim(), order = (SUGGEST[inp.dataset.suggest] || (() => []))();
+  const rank = n => { const i = order.findIndex(m => sameName(m, n)); return i < 0 ? order.length : i; };
+  const list = q
+    ? uniqNames(order).map(n => ({ n, s:score(q, n) })).filter(x => x.s >= 0.3)
+        .sort((a,b) => b.s - a.s || rank(a.n) - rank(b.n) || a.n.localeCompare(b.n)).map(x => x.n)
+    : order;
+  const isNew = !!q && !list.some(n => sameName(n, q));
+  let box = inp.parentElement.querySelector(".sugg");
+  if(!list.length && !isNew){ box?.remove(); return; }
+  if(!box){ box = document.createElement("div"); box.className = "sugg"; box.setAttribute("role", "listbox"); inp.after(box); }
+  box.innerHTML = list.map(n => `<button type="button" class="opt" role="option" data-act="pick" data-name="${esc(n)}">${esc(n)}</button>`).join("")
+    + (isNew ? `<button type="button" class="opt add" role="option" data-act="pick" data-name="${esc(q)}">+ Not listed: add “${esc(q)}”</button>` : "");
+}
+
+// iOS keeps the page full height under the keyboard, so a name box's
+// dropdown ends up hidden. Scroll just enough to show it.
+function keepInView(inp){
+  const vv = window.visualViewport, hold = inp?.parentElement;
+  if(!vv || !hold || document.activeElement !== inp) return;
+  const r = hold.getBoundingClientRect(), box = hold.querySelector(".sugg");
+  const bottom = box ? Math.max(r.bottom, box.getBoundingClientRect().bottom) : r.bottom;
+  const top = Math.max($(".top").getBoundingClientRect().bottom, vv.offsetTop) + 8;
+  const dy = Math.min(bottom - (vv.offsetTop + vv.height - 8), r.top - top);
+  if(dy > 0) window.scrollBy(0, dy);
+}
+
+/* ---------- 3. State + data ---------- */
+const state = {
+  me: SIGN_IN ? LS.json(K.me, null) : null, pin: SIGN_IN ? LS.get(K.pin) || "" : "",
+  data: LS.json(K.cache, null), at: LS.get(K.cacheAt),
+  tab: TABS.some(([id]) => id === LS.get(K.tab)) ? LS.get(K.tab) : TABS[0][0],
+  offline: false, open: new Set(), busy: new Set(), sheet: false, roster: null, newCode: null
+};
+
+const ready = () => !SIGN_IN || !!state.me;
+const rpc = (fn, args) => SB.rpc(P + fn, SIGN_IN ? { p_member: state.me.id, p_pin: state.pin, ...args } : { ...args });
+
+async function load(){
+  if(!ready()) return;
+  try{
+    const d = await rpc("load", {});
+    state.data = d; state.offline = false; state.at = new Date().toISOString();
+    if(d.me){ state.me = d.me; LS.set(K.me, JSON.stringify(d.me)); }
+    LS.set(K.cache, JSON.stringify(d)); LS.set(K.cacheAt, state.at);
+  }catch(e){
+    if(e.code === "P0003") return signOut("That code no longer works: sign in again.");
+    state.offline = true;
+  }
+  if(!typing()) render();
+}
+
+// One write at a time per thing; the button is disabled while it's in
+// flight, and the page reloads from the database afterwards.
+async function write(key, fn, btn){
+  if(state.busy.has(key)) return;
+  state.busy.add(key);
+  if(btn) btn.disabled = true;
+  try{ await fn(); }
+  catch(e){
+    if(e.code === "P0003"){ state.busy.delete(key); return signOut("That code no longer works: sign in again."); }
+    toast(friendly(e));
+  }
+  finally{ state.busy.delete(key); }
+  await load();
+  render();
+}
+
+function signOut(msg){
+  [K.me, K.pin, K.cache, K.cacheAt].forEach(k => LS.del(k));
+  Object.assign(state, { me:null, pin:"", data:null, at:null, open:new Set(), sheet:false, roster:null, newCode:null });
+  render();
+  if(msg) toast(msg);
+}
+
+async function login(pin, btn){
+  if(btn.disabled) return;
+  btn.disabled = true;
+  try{
+    const rows = await SB.rpc(P + "login", { p_pin:pin });
+    if(!rows || !rows.length){ toast("Code not recognised."); return; }
+    state.me = rows[0]; state.pin = pin;
+    LS.set(K.me, JSON.stringify(state.me)); LS.set(K.pin, state.pin);
+    state.data = null; render();
+    await load();
+  }catch(e){ toast(e.status ? e.message : "No connection."); }
+  finally{ btn.disabled = false; }
+}
+
+/* ---------- 4. Render ---------- */
+const VIEWS = {
+  home: () => {
+    const id = "start", open = state.open.has(id), n = (state.data.members || []).length;
+    return `<div class="bar"><span class="mute small">${state.at ? "Loaded " + esc(ago(state.at)) : "Loaded earlier"}</span></div>
+    <section class="gcard">
+      <button class="ghead" data-act="toggle" data-id="${id}" aria-expanded="${open}">
+        ${dateTile(londonParts(Date.now()).date)}
+        <span class="gmain">
+        <span class="title">${state.me ? "Hello " + esc(state.me.name) : "Hello"}</span>
+        <span class="when">${state.me ? "Signed in and connected" : "Connected"}</span>
+        <span class="tags"><span class="tag acc">Template</span>${SIGN_IN ? `<span class="tag soft">${n} with codes</span>` : ""}</span>
+        </span>
+      </button>
+      ${open ? `<div class="gbody">
+        <p class="mute small">Build the first tab here: add it to TABS and VIEWS, and its data to ${esc(P)}load in SQL. The parts are listed in HANDOFF §8 (Look &amp; Feel).</p>
+        <div class="flabel">Name box</div>
+        <span class="hold"><input data-suggest="members" placeholder="Who?" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done" maxlength="60"></span>
+      </div>` : ""}
+    </section>`;
+  }
+};
+
+function render(){
+  const tab = TABS.find(([id]) => id === state.tab) || TABS[0];
+  document.body.style.setProperty("--acc", `var(--${tab[2]})`);
+  const who = $("#who");
+  who.hidden = !state.me; who.textContent = state.me ? state.me.name : "";
+  const nav = $("#tabs");
+  nav.hidden = !ready() || TABS.length < 2;
+  nav.innerHTML = TABS.map(([id, label]) =>
+    `<button data-act="tab" data-tab="${id}" class="${id === state.tab ? "on" : ""}">${esc(label)}</button>`).join("");
+  const v = $("#view");
+  if(!ready()){ v.innerHTML = loginHtml(); renderSheet(); return; }
+  const body = !state.data
+    ? `<p class="empty">${state.offline ? "Can't reach the database and nothing's saved on this device yet." : "Loading…"}</p>`
+    : VIEWS[state.tab]();
+  v.innerHTML = bannerHtml() + body;
+  renderSheet();
+}
+
+function bannerHtml(){
+  if(!state.offline || !state.data) return "";
+  return `<div class="banner">Offline: showing what was loaded ${state.at ? esc(ago(state.at)) : "earlier"}. Changes won't save until you're back online.</div>`;
+}
+
+function loginHtml(){
+  return `<form class="card form login" data-form="login">
+  <h2>Sign in</h2>
+  <label>Code <input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>
+    <button class="btn primary">Sign in</button>
+    <p class="mute small">Your four-digit code comes from the admin.</p>
+  </form>`;
+}
+
+function renderSheet(){
+  const s = $("#sheet");
+  if(!state.sheet || !state.me){ s.hidden = true; s.innerHTML = ""; return; }
+  s.hidden = false;
+  let h = `<div class="sheet-card">
+    <div class="fhead"><strong>Signed in as ${esc(state.me.name)}</strong><button class="btn sm ghost" data-act="close-sheet">Close</button></div>`;
+  if(state.me.is_admin){
+    h += `<h3 class="ghd">Codes</h3>`;
+    h += state.roster
+      ? `<div class="group">${state.roster.map(r => `<div class="item"><span class="iname">${esc(r.name)}${r.is_admin ? `<span class="meta">admin</span>` : ""}</span><span class="mono">${esc(r.pin)}</span></div>`).join("")}</div>`
+      : `<p class="mute small">Loading…</p>`;
+    if(state.newCode) h += `<p class="banner">${esc(state.newCode.name)}'s code is <strong class="mono">${esc(state.newCode.pin)}</strong>. Send it to them.</p>`;
+    h += `<form class="form" data-form="member">
+      <label>Add someone <input name="name" maxlength="40" required autocomplete="off" placeholder="Name"></label>
+      <button class="btn primary">Add and make a code</button>
+    </form>`;
+  }
+  h += `<button class="btn danger wide" data-act="signout">Sign out</button></div>`;
+  s.innerHTML = h;
+}
+
+async function loadRoster(){
+  try{ state.roster = await rpc("roster", {}); }
+  catch(e){ toast(friendly(e)); state.roster = []; }
+  renderSheet();
+}
+
+/* ---------- 5. Events ---------- */
+document.addEventListener("click", e => {
+  if(e.target.id === "sheet"){ state.sheet = false; renderSheet(); return; }
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const id = b.dataset.id;
+  switch(b.dataset.act){
+    case "tab": state.tab = b.dataset.tab; LS.set(K.tab, state.tab); render(); window.scrollTo(0,0); break;
+    case "toggle": state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); break;
+    case "pick": {
+      const hold = b.closest(".hold"), inp = hold?.querySelector("[data-suggest]");
+      if(!inp) break;
+      inp.value = b.dataset.name;
+      hold.querySelector(".sugg")?.remove();
+      ONPICK[inp.dataset.suggest]?.(inp, b.dataset.name);
+      break;
+    }
+    case "who":
+      state.sheet = true; state.newCode = null; state.roster = null; renderSheet();
+      if(state.me.is_admin) loadRoster();
+      break;
+    case "close-sheet": state.sheet = false; renderSheet(); break;
+    case "signout": signOut(); break;
+  }
+});
+
+document.addEventListener("submit", e => {
+  const f = e.target.closest("form[data-form]");
+  if(!f) return;
+  e.preventDefault();
+  const fd = new FormData(f), btn = f.querySelector("button:not([type=button])");
+  const val = k => String(fd.get(k) || "").trim();
+  switch(f.dataset.form){
+    case "login": login(val("pin"), btn); break;
+    case "member": {
+      if(btn.disabled) break;
+      btn.disabled = true;
+      rpc("create_member", { p_name:val("name") })
+        .then(rows => { state.newCode = rows && rows[0]; return loadRoster(); })
+        .catch(err => { toast(friendly(err)); btn.disabled = false; });
+      break;
+    }
+  }
+});
+
+document.addEventListener("input", e => {
+  if(e.target.matches("[data-suggest]")){ suggest(e.target); keepInView(e.target); }
+});
+document.addEventListener("focusin", e => {
+  if(!e.target.matches("[data-suggest]")) return;
+  suggest(e.target);
+  setTimeout(() => keepInView(e.target), 350);
+});
+window.visualViewport?.addEventListener("resize", () => {
+  const a = document.activeElement;
+  if(a?.matches("[data-suggest]")) keepInView(a);
+});
+// A tap on a dropdown row mustn't take focus from the box; the list goes
+// once the box has lost focus and the tap has landed.
+document.addEventListener("mousedown", e => { if(e.target.closest(".sugg")) e.preventDefault(); });
+document.addEventListener("focusout", e => {
+  const inp = e.target;
+  if(inp.matches("[data-suggest]")) setTimeout(() => { if(document.activeElement !== inp) inp.parentElement?.querySelector(".sugg")?.remove(); }, 300);
+});
+
+document.addEventListener("visibilitychange", () => { if(!document.hidden && ready()) load(); });
+setInterval(() => { if(ready() && !document.hidden && !typing()) load(); }, 5 * 60 * 1000);
+
+/* ---------- 6. Boot ---------- */
+render();
+if(ready()) load();
+</script>
+</body>
+</html>

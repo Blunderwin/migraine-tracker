@@ -1,0 +1,187 @@
+Migraine Tracker — HANDOFF
+Single static index.html on GitHub Pages, data in Supabase. Each section
+is single-topic with a KEYWORDS line. Open work lives in §7. Cross-refs
+are §N (Name). Code is cited by identifier, never by line number. Where
+this doc and the code disagree, the code wins.
+
+SECTION INDEX
+§0   Global Invariants
+§1   Architecture & Deploy
+§2   Data Model
+§3   Access
+§4   App Structure (index.html)
+§5   SQL Files & Run Order
+§6   Tooling: bolitho, git, surfaces, secrets
+§7   Open Items
+§8   Look & Feel
+
+════════════════════════════════════════════════════════════
+§0  GLOBAL INVARIANTS
+KEYWORDS: rules, invariants, public repo, service key, mt_ prefix, secrets
+════════════════════════════════════════════════════════════
+- The repo is public. No names, codes or anything personal ever goes in
+  a file. People's data lives only in Supabase.
+- Every database object is prefixed mt_. The Supabase project
+  is shared with other apps (app-kit/prefixes.txt); never touch theirs.
+- The anon key in index.html is public by design. anon has no table
+  access: every read and write is a security-definer RPC (§3 (Access)),
+  which checks the caller's code first when the app has sign-in.
+- Secrets (the service key and anything like it) live only in GitHub
+  repository secrets and are used only by Actions.
+- Writes never fail silently: the app shows the error and reloads.
+
+════════════════════════════════════════════════════════════
+§1  ARCHITECTURE & DEPLOY
+KEYWORDS: GitHub Pages, static, no build, Supabase, project ref, deploy
+════════════════════════════════════════════════════════════
+- index.html is the whole app: no framework, no build, no dependencies.
+  GitHub Pages serves main as-is; deploy = push to main (`ship`). The
+  only outside request besides Supabase is the two fonts from Google
+  Fonts (§8 (Look & Feel)); Georgia and the system font show without it.
+- Supabase project iyojwrkfqcxpwdoigmuz (shared, see §0). The page calls
+  PostgREST RPCs directly through SB.rpc.
+
+════════════════════════════════════════════════════════════
+§2  DATA MODEL
+KEYWORDS: tables, lockdown, RLS, grants
+════════════════════════════════════════════════════════════
+- Every table has RLS on with no policies, and grants revoked from anon
+  and authenticated. The page reaches data only through security-definer
+  functions (§3 (Access)).
+
+════════════════════════════════════════════════════════════
+§3  ACCESS
+KEYWORDS: sign in, code only, SIGN_IN, pin, four-digit code, unique code, mt_members, mt_pin_ok, mt_login, mt_new_pin, mt_first_admin, mt_create_member, mt_roster, admin, brute force, auth.sql
+════════════════════════════════════════════════════════════
+- Sign-in is a four-digit code alone, unique per person
+  (mt_members_pin): mt_login(p_pin) says whose it is.
+  SIGN_IN is true in index.html.
+- mt_members: id, name (unique, any case), pin (unique),
+  is_admin, created_at.
+- Every other RPC takes p_member + p_pin and calls mt_pin_ok
+  first.
+- Guessing: mt_pin_ok locks per member and mt_login takes
+  one lock for all sign-ins; both sleep 1s on a miss, so guesses queue.
+  Because any code fits someone, a guesser gets in about N times sooner
+  with N people. Not real auth; real security would be Supabase Auth.
+- Wrong code → errcode P0003; the app signs out. Readable refusals →
+  P0004; the app shows the message as-is.
+- mt_new_pin picks a code no one has. mt_first_admin(name)
+  is SQL-editor only, works once while there are no members, and makes
+  the code, so no code is ever in a file.
+- Admin only (from the name button in the app): mt_create_member
+  makes a code and shows it once; mt_roster lists every code.
+- Baseline (§5 (SQL Files & Run Order)): run auth.sql, then once only
+  select * from mt_first_admin('<your name>'); and keep the code
+  it returns.
+
+════════════════════════════════════════════════════════════
+§4  APP STRUCTURE (index.html)
+KEYWORDS: views, tabs, TABS, state, render, SB, LS, cache, offline, write, busy, load, sheet, toast
+════════════════════════════════════════════════════════════
+- Sections in the script: 1 config + storage (CONFIG, LS, SB), 2
+  constants + utilities, 3 state + data (load, write, signOut, login),
+  4 render (one function per tab, plus the account sheet), 5 events
+  (delegated click/submit/input on data-act / data-form), 6 boot.
+- Tabs are listed in TABS as [id, label, accent]; each id needs a
+  matching entry in VIEWS. Accent is a colour token (§8 (Look & Feel)).
+- Open cards are ids in state.open, toggled by data-act="toggle".
+- mt_load returns everything in one call. The last good copy is
+  stored in localStorage, so the app opens offline with a banner.
+- write(key, fn, btn): one in-flight write per key, the button disabled
+  meanwhile, then a full reload.
+- Refreshes on return to the app and every 5 minutes, but never while
+  someone is typing.
+- SIGN_IN switches sign-in on or off (§3 (Access)); ready() is true once
+  the app may load. Signing out clears the stored code and the cached
+  data.
+
+════════════════════════════════════════════════════════════
+§5  SQL FILES & RUN ORDER
+KEYWORDS: auth.sql, open.sql, run order, snippets, mt_first_admin
+════════════════════════════════════════════════════════════
+Baseline, run once in the Supabase SQL editor: the file and steps in
+§3 (Access).
+Every later change is a snippet pasted into the SQL editor and logged
+here, newest last: date, label, objects created, changed or dropped.
+
+════════════════════════════════════════════════════════════
+§6  TOOLING: BOLITHO, GIT, SURFACES, SECRETS
+KEYWORDS: bolitho, projects.lua, prefix, migraine-tracker, app-kit, github-personal, ssh, includeIf, anon key, service_role, repository secrets
+════════════════════════════════════════════════════════════
+- Made with app-kit (~/app-kit/new-app), which did the whole setup below.
+- Bolitho resolves `migraine-tracker/<path>` through its project map:
+  ~/.config/pathway/projects.lua on a Mac, projects.ini beside it on
+  Windows (app-kit SETUP.txt). Without that entry, files land inside
+  pathway-api instead.
+- Bolitho masks the anon key (it looks like a token). new-app filled it
+  in from ~/.config/app-kit.conf; never send a key change through
+  bolitho.
+- Git: ~/migraine-tracker, remote git@github-personal:Blunderwin/migraine-tracker.git.
+  ~/.gitconfig includeIf for ~/migraine-tracker/ loads the personal identity.
+  main was pushed first so it's GitHub's default branch; work happens on
+  tobias and goes live with `ship "msg"`.
+- Actions secrets are repository secrets (not environment secrets). The
+  Supabase service key is the legacy service_role key (eyJ…), because
+  scripts send it as both apikey and Bearer.
+- Surfaces: Zed terminal (git), GitHub Actions (anything with the
+  service key), Supabase SQL editor (SQL), browser console on the Pages
+  site.
+
+════════════════════════════════════════════════════════════
+§7  OPEN ITEMS
+KEYWORDS: todo
+════════════════════════════════════════════════════════════
+- Build the first real tab (replace the Home placeholder in TABS/VIEWS
+  and the demo members entries in SUGGEST and ONPICK).
+- Home-screen install: no manifest, service worker or icons yet.
+
+════════════════════════════════════════════════════════════
+§8  LOOK & FEEL
+KEYWORDS: theme, tokens, dark mode, --acc, --on-acc, --chrome, --wash, --rail, Caudex, Nunito, gcard, ghead, chevron, gbody, gquick, tag, dtile, dateTile, tile, ICON, icoBtn, seg, pick, suggest, SUGGEST, ONPICK, score, trigram, Not listed, keepInView, notes, alert, question, sheet, fhead, toast, banner, --tap, hover, reduced motion
+════════════════════════════════════════════════════════════
+- Style: flat and quiet. No gradients, glows or textures. Hierarchy
+  comes from hairlines and space. Every tap target is at least 44px
+  (--tap); fields use 16px text so iOS doesn't zoom.
+- Colour: tokens on :root, redefined for dark mode. The tab's accent
+  (TABS) becomes --acc; --on-acc is the text on an --acc fill.
+  --chrome paints the header and toast; --wash is the faint tint for
+  sunken areas and neutral tags.
+- Type: Caudex (--disp) for the app name, card titles, form headings and
+  the date tile's number; Nunito (--body) for the rest. Headings are
+  sentence case; small bold uppercase labels only for section heads,
+  kind labels, tags and the date tile.
+- Header: solid --chrome bar, name button on the right, the tab switch
+  below it, and a 2px --acc rule under it.
+- Expandable card (.gcard): a 3px rail on the left in --rail (the tab
+  accent unless a card sets its own). .ghead is the tap target and draws
+  a round chevron that turns when open. Inside: a .tile or .dtile, then
+  .gmain with .title, .when, .tags and .goers (a .kind label then names).
+  .gquick is a row of quick actions under the head; .gbody is what
+  opens below. States: .hi (a wash and border in the rail colour), .tbc
+  (dashed: not confirmed), .past (faded, back to full while a field in
+  it has focus).
+- Tags are tinted, not filled: .acc (rail colour), .soft (neutral),
+  .warn, .solid.
+- Date tile: dateTile(first, last) takes London dates; a range shows
+  both days.
+- Buttons: primary is a flat --acc fill, the rest outline, ghost has
+  none, danger is red. Row actions are square icon buttons (icoBtn, the
+  ICON set) with a label for screen readers. A press darkens and never
+  moves; hover drops to .86 only on devices with a mouse.
+- Choices: .seg for a segmented control, .pick for toggle buttons such
+  as "who's coming". Both fill with --acc when on.
+- Name box (suggest): an input with data-suggest inside a .hold gets a
+  dropdown, the same as the dashboard's: empty, the pool in its own
+  order; typing, every fuzzy match (score 0.3 or more, trigram), then
+  "+ Not listed: add …" unless one matches exactly. keepInView keeps it
+  above the iPhone keyboard. The pool comes from SUGGEST; ONPICK says
+  what a tap does.
+- Notes (CSS only, no table yet): .gnotes under a card with .note rows,
+  .k-question (blue bar and label), .k-alert (solid red with a white
+  "!"); .peek clamps them on a closed card with "+N more"; .cmts and
+  .cform are the post box with a Comment / Question / Alert switch.
+- Lists: .ghd section head with a rule, .group of .item rows.
+- Sheet: bottom sheet with .fhead (title left, Close or Cancel right).
+  Toast for results; amber offline banner.
+- Motion: 150ms state changes, off under prefers-reduced-motion.

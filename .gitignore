@@ -1,0 +1,13 @@
+node_modules/
+*.local
+.DS_Store
+.env
+.env.*
+
+# Anything private that's only ever read in chat. The repo is public.
+private/
+*.heic
+*.jpg
+*.jpeg
+*.pdf
+*.zip
