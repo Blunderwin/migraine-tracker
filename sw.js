@@ -3,7 +3,12 @@
 // Supabase and Open-Meteo calls are not touched.
 const CACHE = "mt-shell-v1";
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", e => e.waitUntil(
+  caches.open(CACHE)
+    .then(c => c.addAll(["./", "manifest.webmanifest", "icon-180.png", "icon-192.png"]))
+    .catch(() => {})
+    .then(() => self.skipWaiting())
+));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener("fetch", e => {

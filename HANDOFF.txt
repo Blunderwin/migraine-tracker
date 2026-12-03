@@ -45,7 +45,8 @@ KEYWORDS: GitHub Pages, static, no build, Supabase, project ref, deploy, sw.js, 
   GitHub Pages serves main as-is; deploy = push to main (`ship`).
 - Alongside it: sw.js (service worker), manifest.webmanifest, and the
   icon PNGs made by tools/icon.mjs (§8 (Look & Feel)).
-- sw.js is network first for this site and Google Fonts, falling back to
+- sw.js saves the page, manifest and icons on install, then is network
+  first for this site and Google Fonts, falling back to
   the cached copy after 5s or offline, so the home-screen app opens with
   no signal. It never touches Supabase or Open-Meteo. Bump CACHE only to
   throw away old copies.
@@ -248,8 +249,10 @@ KEYWORDS: theme, tokens, dark only, purple, --purple, --lilac, --acc, --on-acc, 
   header, sign-in, empty states, the sleep card and the daily wombat
   fact (FACTS). The app icon is the same wombat on --chrome-ish purple.
 - Sheet: bottom sheet with .fhead (title left, Cancel or Close right).
-  Toast above the tab bar, with action buttons when it has any. Amber
-  banners for offline and unsent entries.
+  Only the account sheet closes on a backdrop tap; the others need
+  Cancel, so a stray tap never loses a draft. Toast above the tab bar,
+  or at the top while a sheet is open, with action buttons when it has
+  any. Amber banners for offline and unsent entries.
 - Motion: 150ms state changes, off under prefers-reduced-motion. A press
   darkens and never moves.
 
@@ -263,12 +266,16 @@ KEYWORDS: quick log, outbox, enqueue, flush, pendingOp, removeAdd, undo, logDose
 - Outbox: quick logs and deletes go through enqueue() into state.out
   (localStorage mt_outbox) with an id made on the phone, show at once
   (build merges them, tagged "Not sent yet"), and flush() sends them in
-  order. Network, 5xx and 429 keep them; any other refusal drops one
-  with a toast. Ops: add_dose, add_attack, escalate, del_dose,
+  order. Only a refusal of the data itself (P0004, or a Postgres 22/23
+  error) drops one, with a toast; anything else (no network, 5xx, a
+  missing function, a bad key) keeps it and stops the queue, and the
+  amber banner says so. Ops: add_dose, add_attack, escalate, del_dose,
   del_attack. Editing something still in the outbox edits its args.
 - Everything else (saving a sheet, severity on a sent episode, notes,
   the sleep card) is a normal write() and needs a connection.
-- A dose logged while an episode is open is linked to it; the dose
+- A dose logged while an episode that started in the last 24 hours is
+  open is linked to it, so a forgotten "It's over" doesn't collect
+  every later dose; the dose
   sheet can relink or unlink it. The same item twice within 20 seconds
   is ignored (double tap).
 - Migraine button: a migraine already going → toast with It's over; a
