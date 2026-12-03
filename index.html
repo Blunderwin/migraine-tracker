@@ -5,74 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Migraine Tracker</title>
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1a1b1e" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#1b1329" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Migraine Tracker" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Migraines" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Nunito:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
 <style>
 :root{
-  color-scheme:light dark;
-  --bg:#f6f5f2; --card:#ffffff; --ink:#1c1d1f; --mute:#6b6f76;
-  --line:rgba(28,29,31,.09); --line2:rgba(28,29,31,.2); --wash:rgba(28,29,31,.035);
-  --red:#c8102e; --sea:#1f6f8b; --plum:#6a4c93; --gold:#e8b52c; --gold-ink:#8a6200;
-  --acc:var(--sea); --on-acc:#fff;
-  --ok:#2f7d4f; --warn:#b7791f; --bad:#b3261e; --alert:#d50f25; --void:#8a8f98; --tile:#f1efea;
-  --chrome:#1c1d1f; --on-chrome:#f6f5f2;
-  --shadow:0 1px 3px rgba(28,29,31,.06);
-  --shadow-lg:0 12px 40px rgba(28,29,31,.18);
+  color-scheme:dark;
+  --bg:#120e1a; --card:#1c1627; --ink:#efe9f7; --mute:#a69cb8;
+  --line:rgba(239,233,247,.09); --line2:rgba(239,233,247,.2); --wash:rgba(239,233,247,.05);
+  --purple:#b18cff; --lilac:#d9c8ff; --acc:var(--purple); --on-acc:#170f24;
+  --ok:#5fb27f; --warn:#e0a83e; --bad:#ef6b6b;
+  --chrome:#1b1329; --on-chrome:#efe9f7;
+  --c-mig:#e24d8b; --c-head:#d28e05; --c-para:#338ced; --c-sumi:#0aac23; --c-ibu:#e76624;
+  --c-migraleve:#eb6263; --c-prop:#9887ef; --c-strip:#00a888; --c-other:#8a8f98;
+  --shadow:0 1px 3px rgba(0,0,0,.45);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.6);
   --disp:"Caudex",Georgia,"Times New Roman",serif;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,Menlo,monospace;
-  --r:12px; --r-sm:8px; --tap:44px; --ease:cubic-bezier(.32,.72,.35,1);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#111214; --card:#1a1b1e; --ink:#ececec; --mute:#9aa0a8;
-    --line:rgba(236,236,236,.09); --line2:rgba(236,236,236,.2); --wash:rgba(236,236,236,.04);
-    --red:#e0485c; --sea:#4fa3c0; --plum:#b39ddb; --gold:#f0c04a; --gold-ink:#f0c04a; --on-acc:#111214;
-    --ok:#5fb27f; --warn:#d9a13a; --bad:#e0645a; --void:#7d828a; --tile:#e8e8ea;
-    --chrome:#1a1b1e; --on-chrome:#ececec;
-    --shadow:0 1px 3px rgba(0,0,0,.45);
-    --shadow-lg:0 12px 40px rgba(0,0,0,.6);
-  }
+  --r:12px; --r-sm:8px; --tap:44px; --nav:62px; --ease:cubic-bezier(.32,.72,.35,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;background:var(--bg)}
 body{
-  background:var(--bg);color:var(--ink);
+  color:var(--ink);
   font:400 15px/1.5 var(--body);
   -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
-  padding-bottom:calc(32px + env(safe-area-inset-bottom));
+  padding-bottom:calc(var(--nav) + 28px + env(safe-area-inset-bottom));
 }
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none !important}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 
-/* Header */
+/* Header and bottom tabs */
 .top{position:sticky;top:0;z-index:5;background:var(--chrome);color:var(--on-chrome);border-bottom:2px solid var(--acc);padding-top:env(safe-area-inset-top)}
-.toprow{display:flex;align-items:center;gap:12px;height:52px}
+.toprow{display:flex;align-items:center;gap:10px;height:52px}
 .toprow h1{flex:1;margin:0;font:700 20px/1 var(--disp);letter-spacing:.01em}
+.logo{display:flex}
 .chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:var(--r-sm);min-height:var(--tap);padding:0 14px;font-size:14px;font-weight:600;transition:background .15s var(--ease)}
-.tabs{display:flex;gap:2px;padding:2px;margin:0 0 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-sm)}
-.tabs button{flex:1;border:0;background:none;min-height:var(--tap);padding:0 8px;border-radius:6px;color:color-mix(in srgb,var(--on-chrome) 60%,transparent);font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease)}
-.tabs button.on{background:rgba(255,255,255,.12);color:var(--on-chrome)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:4px;background:var(--chrome);border-top:1px solid var(--line2);
+     padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.nav button{flex:1;display:grid;justify-items:center;gap:2px;min-height:50px;padding:5px 0 3px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:12px;font-weight:700;transition:background .15s var(--ease),color .15s var(--ease)}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--lilac);background:color-mix(in srgb,var(--purple) 15%,transparent)}
 
 /* Common */
 .banner{margin:12px 0 0;padding:10px 14px;border-radius:var(--r-sm);font-size:13px;
         background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);box-shadow:inset 3px 0 0 var(--warn)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.banner .linkbtn{min-height:0;padding:0 0 0 6px;font-size:13px}
 .small{font-size:12.5px} .mute{color:var(--mute)} .mono{font-family:var(--mono)}
-.empty{color:var(--mute);text-align:center;padding:32px 0;font-style:italic}
-.flag{font-size:12px;color:var(--mute)}
-.flag.bad{color:var(--bad);font-weight:600}
+.empty{color:var(--mute);text-align:center;padding:24px 0;font-style:italic}
+.empty .wombat{margin:0 auto 8px}
 .meta{font-size:12px;font-weight:400;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,var(--c-other))}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
@@ -83,134 +80,204 @@ button,a{cursor:pointer;touch-action:manipulation}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--mute)}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 .btn.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
-.btn.wide{width:100%;margin-top:18px}
-.btn.ico{width:34px;padding:0;flex:none}
+.btn.wide{width:100%;margin-top:12px}
+.btn.ico{width:var(--tap);padding:0;flex:none;font-size:20px}
 .btn.ico svg{width:18px;height:18px}
 .btn:active{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .btn.ghost:active{background:var(--wash)}
 .btn.primary:active{background:color-mix(in srgb,var(--acc) 85%,#000)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.linkbtn{border:0;background:none;color:var(--acc);min-height:var(--tap);padding:10px 0;font-size:14px;font-weight:600}
+.linkbtn{border:0;background:none;color:var(--lilac);min-height:var(--tap);padding:10px 0;font-size:14px;font-weight:700}
 
 /* Forms */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-top:12px}
 .form{display:grid;gap:12px;margin:12px 0}
 .form label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
 .form h2{margin:0 0 2px;font:700 22px/1.2 var(--disp)}
-.form strong{font:700 18px/1.25 var(--disp)}
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fhead strong{font:700 19px/1.25 var(--disp)}
 .flabel{font-size:12.5px;font-weight:600;color:var(--mute)}
+.form .flabel{margin-top:4px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.login{margin-top:40px;padding:24px 20px;box-shadow:inset 0 3px 0 var(--acc),var(--shadow)}
+.row2 label{display:grid;gap:5px}
+.login{margin-top:32px;padding:24px 20px;box-shadow:inset 0 3px 0 var(--acc),var(--shadow)}
+.login-w{display:flex;justify-content:center}
 .login input[name=pin]{font:700 28px/1 var(--mono);letter-spacing:.5em;text-align:center;padding-left:.5em}
 input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-sm);padding:8px 12px;min-width:0;width:100%;min-height:var(--tap);font-size:16px;font-weight:400;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 input::placeholder,textarea::placeholder{color:var(--mute);opacity:.8}
 textarea{resize:vertical;min-height:96px;line-height:1.45}
 input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block}
 input::-webkit-date-and-time-value{text-align:left}
-.search input{-webkit-appearance:none;appearance:none;padding:10px 16px 10px 42px;border-radius:999px;
-  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px 50%/18px}
+::-webkit-calendar-picker-indicator{filter:invert(.8)}
 
 /* Segmented control and pick buttons */
 .seg{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.seg.wide{display:flex;width:100%}
 .seg button{border:0;border-left:1px solid var(--line);background:none;min-height:var(--tap);padding:0 12px;font-size:13.5px;font-weight:600;color:var(--mute);transition:background .15s var(--ease),color .15s var(--ease)}
+.seg.wide button{flex:1;padding:0 6px}
 .seg button:first-child{border-left:0}
 .seg button.on{color:var(--on-acc);background:var(--acc)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{min-height:var(--tap);padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.pick button{display:inline-flex;align-items:center;gap:7px;min-height:var(--tap);padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
 .pick button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.mk{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 
-/* Name box with dropdown */
-.hold{position:relative;display:grid;gap:6px;min-width:0}
-.sugg{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:4;max-height:232px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-sm);box-shadow:var(--shadow-lg)}
-.opt{display:flex;align-items:center;width:100%;min-height:var(--tap);padding:0 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:15px}
-.opt:last-child{border-bottom:0}
-.opt:active{background:var(--wash)}
-.opt.add{color:var(--acc);font-weight:600}
+/* Log: the big buttons */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.big{--c:var(--acc);display:grid;align-content:start;gap:6px;min-height:124px;padding:14px;border-radius:16px;text-align:left;color:var(--ink);
+     border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 18%,var(--card));transition:background .15s var(--ease)}
+.big .dot{width:12px;height:12px;margin-bottom:4px}
+.big-l{font:700 19px/1.15 var(--disp)}
+.big-s{font-size:12.5px;font-weight:600;color:var(--mute)}
+.big:active{background:color-mix(in srgb,var(--c) 34%,var(--card))}
+.big.live{border:2px solid var(--c)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{--c:var(--c-other);display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600}
+.pill:active{background:color-mix(in srgb,var(--c) 24%,var(--card))}
+.trig{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 10px;padding:12px 16px;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.trig > span{flex:1;display:grid;gap:2px;min-width:0}
+.trig::after{content:"›";font-size:24px;line-height:1;color:var(--mute)}
+.trig:active{background:var(--wash)}
+.sleep-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sleep-h strong{font:700 18px/1.2 var(--disp)}
+.sleep.done{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-size:14px}
+.sleep.done > span{flex:1}
+.womb{display:flex;align-items:center;gap:12px;padding:14px;margin-top:16px;border-radius:var(--r);background:color-mix(in srgb,var(--purple) 9%,var(--card));border:1px solid color-mix(in srgb,var(--purple) 22%,transparent);font-size:13.5px}
+.womb b{display:block;font:700 15px/1.3 var(--disp);color:var(--lilac)}
+.wombat{flex:none;display:block}
 
 /* Expandable card */
 .gcard{--rail:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;box-shadow:inset 3px 0 0 var(--rail),var(--shadow)}
-.gcard.hi{background:color-mix(in srgb,var(--rail) 6%,var(--card));border-color:color-mix(in srgb,var(--rail) 55%,transparent)}
-.gcard.tbc{border-style:dashed;border-color:var(--line2)}
-.gcard.past{opacity:.7}
-.gcard.past:focus-within{opacity:1}
-.ghead{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;border:0;background:none;padding:16px 16px 16px 19px}
+.gcard.hi{background:color-mix(in srgb,var(--rail) 8%,var(--card));border-color:color-mix(in srgb,var(--rail) 55%,transparent)}
+.ghead{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;border:0;background:none;padding:16px 16px 16px 19px;color:inherit}
 .ghead::after{content:"";flex:none;align-self:center;width:28px;height:28px;border-radius:50%;
-  background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat 50%/16px;
+  background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a69cb8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat 50%/16px;
   transition:transform .15s var(--ease)}
 .ghead[aria-expanded="true"]::after{transform:rotate(180deg)}
+.ghead.static::after{display:none}
 .gmain{flex:1;min-width:0;display:grid;gap:3px}
 .title{font:700 19px/1.2 var(--disp)}
 .when{font-size:14px;font-weight:600}
-.tile{flex:none;width:48px;height:48px;border-radius:var(--r-sm);background:var(--tile);display:grid;place-items:center;font-weight:700;font-size:12.5px;letter-spacing:.03em;color:#55595f}
 .dtile{flex:none;width:52px;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 0 9px;border-radius:var(--r-sm);
-       background:color-mix(in srgb,var(--rail,var(--acc)) 10%,var(--card));color:var(--rail,var(--acc));font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}
+       background:color-mix(in srgb,var(--rail,var(--acc)) 14%,var(--card));color:var(--rail,var(--acc));font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}
 .dtile b{font:700 26px/1 var(--disp);color:var(--ink);letter-spacing:0}
 .dtile.span{width:auto;min-width:52px;padding:8px 7px 9px;white-space:nowrap}
 .dtile.span b{font-size:20px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tag.acc{background:color-mix(in srgb,var(--rail,var(--acc)) 12%,var(--card));color:var(--rail,var(--acc))}
+.tag.acc{background:color-mix(in srgb,var(--rail,var(--acc)) 16%,var(--card));color:var(--ink)}
 .tag.soft{background:var(--wash);color:var(--mute)}
-.tag.warn{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
-.tag.solid{background:var(--ink);color:var(--card)}
-.goers{display:grid;gap:3px;margin-top:8px}
-.names{display:flex;align-items:baseline;gap:8px;font-size:13.5px;overflow-wrap:anywhere}
-.names .kind{flex:none;min-width:3.6em;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rail,var(--acc))}
+.tag.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
 .gquick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px 19px}
 .gbody{display:grid;gap:10px;border-top:1px solid var(--line);padding:12px 16px 14px 19px}
 .gbody p{margin:0}
 
-/* Comments, questions and alerts */
-.gnotes{display:grid;align-content:start;gap:6px;min-width:0;padding:10px 16px 12px 19px;border-top:1px solid var(--line)}
-.gnotes.peek{cursor:pointer}
-.note{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-.note.k-question{padding-left:8px;box-shadow:inset 2px 0 0 var(--sea)}
-.note.k-alert{padding:6px 10px;border-radius:var(--r-sm);background:var(--alert);color:#fff;font-weight:600}
-.nk{grid-column:1;margin-right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.k-question .nk{color:var(--sea)}
-.k-alert .nk{color:#fff}
-.k-alert .nk::before{content:"!";display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:50%;background:#fff;color:var(--alert);font-size:11px;letter-spacing:0;vertical-align:1px}
-.nbody{grid-column:2;min-width:0}
-.peek .nbody{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nby{grid-column:2;font-size:11px;font-weight:400;color:var(--mute)}
-.k-alert .nby,.k-alert .btn.ghost{color:rgba(255,255,255,.85)}
-.note .btn{grid-column:3;grid-row:1 / span 2;align-self:center;margin:-12px -12px -12px 0}
-.more{font-size:12px;font-weight:700;color:var(--acc)}
-.cmts{border-top:1px solid var(--line);padding:12px 16px 14px 19px}
+/* Notes under an episode */
+.gnotes{display:grid;gap:8px;min-width:0;padding:10px 16px 12px 19px;border-top:1px solid var(--line)}
+.note{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:4px;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.nbody{min-width:0;white-space:pre-wrap}
+.nby{grid-column:1;font-size:11px;color:var(--mute)}
+.note .btn{grid-column:2;grid-row:1 / span 2}
+.cmts{border-top:1px solid var(--line);padding:10px 16px 14px 19px}
 .gnotes + .cmts{border-top:0;padding-top:0}
-.cform{display:grid;gap:8px}
-.cform .seg{justify-self:start}
-.crow{display:flex;gap:6px}
+.crow{display:flex;gap:6px;align-items:flex-end}
+.crow textarea{min-height:var(--tap);height:var(--tap)}
 .crow .btn{flex:none}
 
 /* Lists */
 .ghd{display:flex;align-items:center;gap:10px;margin:24px 2px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .ghd::after{content:"";flex:1;height:1px;background:var(--line2)}
 .group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.item{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-top:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
-.iname{flex:1;min-width:0;display:grid;text-align:left;border:0;background:none;padding:2px 0;font-weight:600}
+.iname{flex:1;min-width:0;display:grid;text-align:left;padding:2px 0;font-weight:600}
+.kv{display:grid;grid-template-columns:5.5em 1fr;gap:8px;padding:3px 0;font-size:14px}
+.kv span{color:var(--mute);font-size:12.5px;font-weight:600}
+.kv b{font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.daylog{display:grid;gap:6px}
+
+/* Calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
+.calhead h2{margin:0;font:700 21px/1 var(--disp);text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{padding:2px 0;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cd{position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center;min-height:46px;aspect-ratio:1/1.12;padding:5px 2px 7px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700}
+.cd.mig{background:color-mix(in srgb,var(--c-mig) 34%,var(--card));border-color:color-mix(in srgb,var(--c-mig) 65%,transparent)}
+.cd.head::after{content:"";position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:2px;background:var(--c-head)}
+.cd.today{box-shadow:inset 0 0 0 2px var(--lilac)}
+.cd.sel{outline:2px solid var(--purple);outline-offset:1px}
+.cd.future{opacity:.4}
+.cd.blank{visibility:hidden}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--card)}
+.dots i.plus{width:auto;height:auto;background:none;box-shadow:none;font-size:9px;font-style:normal;line-height:7px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 2px;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c)}
+.sw.bar{height:4px;border-radius:2px}
+.sw.dotsw{width:9px;height:9px;border-radius:50%}
+.dayhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 8px}
+.dayhead h3{margin:0;font:700 19px/1.2 var(--disp)}
+
+/* Stats and charts */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{display:grid;gap:2px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.stat-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.stat b{font:800 28px/1.1 var(--body)}
+.stat-s{font-size:12px;color:var(--mute)}
+.hbar{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr auto;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.hbar:first-child{border-top:0}
+.hbar .lab{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.track{position:relative;height:8px;border-radius:4px;background:var(--wash)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c,var(--purple))}
+.track .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.7}
+.hbar .n{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chart{padding:12px 12px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart .legend{margin:0 0 4px}
+.readout{min-height:1.6em;font-size:12.5px;font-weight:600}
+.phead{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.phead b{font-size:22px;font-weight:800}
+.phead span{font-size:13px;font-weight:600;color:var(--mute)}
+.ax{font:600 9.5px var(--body);fill:var(--mute)}
+.ax.on{fill:var(--lilac);font-weight:800}
+.grid{stroke:rgba(239,233,247,.1);stroke-width:1}
+.xh{stroke:var(--ink);stroke-width:1;opacity:.45}
+.heat{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px}
+.heat th{font-size:11px;font-weight:600;color:var(--mute);text-align:left}
+.heat thead th{text-align:center}
+.heat td{height:30px;border-radius:6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:7px 6px;border-top:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{border-top:0;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.more-t{margin-top:6px}
+.more-t summary{display:flex;align-items:center;min-height:var(--tap);font-size:14px;font-weight:700;color:var(--lilac);cursor:pointer}
 
 /* Sheet + toast */
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center}
-.sheet-card{background:var(--bg);width:100%;max-width:520px;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;
-            padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;
-       background:var(--chrome);color:var(--on-chrome);border:1px solid rgba(255,255,255,.1);padding:11px 18px;border-radius:var(--r-sm);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{background:var(--bg);width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;
+            padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);border-top:1px solid var(--line2)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;
+       display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;width:max-content;
+       background:#2a2140;color:var(--on-chrome);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:var(--r-sm);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);
        max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
 #toast.show{opacity:1}
+#toast.show.acts{pointer-events:auto}
+.tact{min-height:38px;padding:0 2px;border:0;background:none;color:var(--lilac);font-weight:800}
 
 @media (max-width:520px){
   .ghead{padding-right:12px}
-  .tile{width:40px;height:40px}
+}
+@media (min-width:600px){
+  .stats{grid-template-columns:repeat(3,1fr)}
 }
 @media (hover:hover){
   .btn:hover:not(:disabled),.linkbtn:hover{opacity:.86}
   .chip:hover{background:rgba(255,255,255,.12)}
-  .tabs button:not(.on):hover{color:var(--on-chrome)}
-  .seg button:not(.on):hover,.pick button:not(.on):hover,.opt:hover{background:var(--wash)}
+  .nav button:not(.on):hover{color:var(--on-chrome)}
+  .seg button:not(.on):hover,.pick button:not(.on):hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important}
@@ -220,12 +287,13 @@ input::-webkit-date-and-time-value{text-align:left}
 <body>
 <header class="top">
   <div class="wrap toprow">
+    <span class="logo" aria-hidden="true"></span>
     <h1>Migraine Tracker</h1>
     <button id="who" class="chip" data-act="who" hidden></button>
   </div>
-  <div class="wrap"><nav id="tabs" class="tabs" hidden></nav></div>
 </header>
 <main id="view" class="wrap"></main>
+<nav id="tabs" class="nav" hidden></nav>
 <div id="sheet" class="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -237,8 +305,9 @@ input::-webkit-date-and-time-value{text-align:left}
 
    Every read and write is an RPC that carries the signed-in member's
    id and four-digit code; the tables themselves are closed to the
-   public key (auth.sql). The last good load is mirrored in
-   localStorage so the app opens offline, read-only.
+   public key. The last good load is mirrored in localStorage so the
+   app opens offline, and quick logs wait in an outbox until they can
+   be sent.
 
    Design notes live in HANDOFF.txt.
    ================================================================ */
@@ -249,7 +318,7 @@ const CONFIG = {
   anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5b2p3cmtmcWN4cHdkb2lnbXV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2Mzc1NTQsImV4cCI6MjA5ODIxMzU1NH0.rtduCfAYXYc2GtUZIE2TXKYKYzSp429y-IakQ5t43YE"
 };
 const P = "mt_";
-// true: sign in with a four-digit code (auth.sql). false: no sign-in (open.sql).
+// true: sign in with a four-digit code (auth.sql).
 const SIGN_IN = true;
 
 const mem = new Map();
@@ -259,7 +328,7 @@ const LS = {
   del(k){ try { localStorage.removeItem(k); } catch { mem.delete(k); } },
   json(k,fb){ const r=this.get(k); if(!r) return fb; try{ return JSON.parse(r); }catch{ this.del(k); return fb; } }
 };
-const K = { me:P+"me", pin:P+"pin", cache:P+"cache", cacheAt:P+"cache_at", tab:P+"tab" };
+const K = { me:P+"me", pin:P+"pin", cache:P+"cache", cacheAt:P+"cache_at", tab:P+"tab", out:P+"outbox", press:P+"pressure", loc:P+"loc" };
 
 const SB = {
   async rpc(fn, args){
@@ -281,36 +350,106 @@ const SB = {
 };
 
 /* ---------- 2. Constants + utilities ---------- */
-// Each tab: [id, label, accent]. Accent is a colour token: red, sea, plum or gold.
-// Every id needs a render function in VIEWS (section 4).
-const TABS = [["home", "Home", "sea"]];
+// Each tab: [id, label, accent]. Every id needs a render function in
+// VIEWS (section 4) and an icon in ICON.
+const TABS = [["log", "Log", "purple"], ["calendar", "Calendar", "purple"], ["stats", "Stats", "purple"]];
+
+// Things that can be logged as taken. Each key needs a --c-<key> colour;
+// anything else is stored under its own name and drawn in --c-other.
+const ITEMS = [
+  { k:"para", label:"Paracetamol", short:"para" },
+  { k:"sumi", label:"Sumatriptan", short:"sumi" },
+  { k:"ibu", label:"Ibuprofen", short:"ibuprofen" },
+  { k:"migraleve", label:"Migraleve", short:"Migraleve" },
+  { k:"prop", label:"Propranolol", short:"propranolol" },
+  { k:"strip", label:"Cooling strip", short:"cooling strip" }
+];
+const MORE = ["ibu", "migraleve", "prop", "strip"];
+const SEVERITY = [[1, "Mild"], [2, "Moderate"], [3, "Severe"]];
+// Day triggers and an episode's possible causes share this list. Keys are
+// stored; labels can change freely.
+const TRIGGERS = [
+  ["Food and drink", [["coffee","Coffee"],["dietcoke","Diet Coke"],["chocolate","Chocolate"],["alcohol","Alcohol"],["cheese","Aged cheese"],["curedmeat","Cured meat"],["sweetener","Sweeteners"],["skipmeal","Skipped a meal"],["water","Not enough water"],["nocaffeine","Less caffeine than usual"]]],
+  ["Body", [["period","Period"],["exercise","Exercise"],["poorsleep","Poor sleep"],["liein","Lie-in"],["neck","Neck or shoulder tension"],["unwell","Unwell"]]],
+  ["Out and about", [["outside","Outside"],["sun","Bright sun"],["heat","Heat"],["drive","Big drive"],["tube","Tube journey"],["travel","Travel"]]],
+  ["Senses and mind", [["screen","Long screen time"],["light","Bright or flickering light"],["noise","Loud noise"],["smell","Strong smell"],["stress","Stress"],["letdown","Winding down after stress"],["weather","Weather change"]]]
+];
+const FACTS = [
+  "Wombats do cube-shaped poos.",
+  "A wombat's pouch faces backwards, so it doesn't fill with soil while she digs.",
+  "Wombats can sprint at around 40 km/h for short bursts.",
+  "A group of wombats is called a wisdom.",
+  "A wombat's bottom is mostly tough cartilage, and it blocks the burrow door with it.",
+  "Wombat teeth never stop growing.",
+  "A wombat can take over a week to digest a meal.",
+  "Wombats spend most of the day asleep in their burrows.",
+  "Baby wombats are called joeys.",
+  "The koala is the wombat's closest living relative."
+];
 
 const $  = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const sameName = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
-function uniqNames(list){
-  const m = new Map();
-  for(const n of list){ const t = String(n || "").trim(); if(t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t); }
-  return [...m.values()].sort((a,b) => a.localeCompare(b));
-}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const uuid = () => crypto.randomUUID ? crypto.randomUUID()
+  : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+const item = k => ITEMS.find(i => i.k === k) || { k, label:k, short:k, other:true };
+const colour = k => item(k).other ? "var(--c-other)" : `var(--c-${k})`;
+const normItem = n => { const l = n.trim().toLowerCase(), f = ITEMS.find(i => [i.k, i.label, i.short].some(x => x.toLowerCase() === l)); return f ? f.k : n.trim(); };
+const TRIG = new Map(TRIGGERS.flatMap(([, list]) => list));
+const trigLabel = k => TRIG.get(k) || k;
+const KIND = { migraine:"Migraine", headache:"Headache", turned:"Headache → migraine" };
+const kindOf = a => a.m == null ? "headache" : a.m <= a.s ? "migraine" : "turned";
+const word = a => a.m == null ? "headache" : "migraine";
 
 const TZ = "Europe/London";
-const fmtShort = iso => new Intl.DateTimeFormat("en-GB",{ timeZone:TZ, day:"numeric", month:"short" }).format(new Date(iso));
-function ago(iso){
-  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if(m < 1) return "just now";
-  if(m < 60) return m + " min ago";
-  if(m < 48*60) return Math.round(m/60) + " h ago";
-  return fmtShort(iso);
-}
+const LON = new Intl.DateTimeFormat("en-GB",{ timeZone:TZ, hourCycle:"h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" });
+const DAYF = new Intl.DateTimeFormat("en-GB",{ timeZone:"UTC", weekday:"short", day:"numeric", month:"short" });
+const MONF = new Intl.DateTimeFormat("en-GB",{ timeZone:"UTC", month:"long", year:"numeric" });
+const MONS = new Intl.DateTimeFormat("en-GB",{ timeZone:"UTC", month:"short" });
 // London wall-clock parts for an instant; wall is that wall time read as UTC.
 function londonParts(ms){
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{ timeZone:TZ, hourCycle:"h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" })
-    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  const p = Object.fromEntries(LON.formatToParts(new Date(ms)).map(x => [x.type, x.value]));
   return { date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`, wall:Date.UTC(+p.year, p.month-1, +p.day, +p.hour, +p.minute) };
 }
-const dayParts = date => Object.fromEntries(new Intl.DateTimeFormat("en-GB",{ timeZone:"UTC", weekday:"short", day:"numeric", month:"short" })
-  .formatToParts(new Date(date + "T00:00:00Z")).map(x => [x.type, x.value]));
+// The instant of a London wall time.
+function londonMs(date, time = "00:00"){
+  const [y, mo, d] = date.split("-").map(Number), [h, mi] = time.split(":").map(Number);
+  const wall = Date.UTC(y, mo - 1, d, h, mi);
+  let ms = wall - (londonParts(wall).wall - wall);
+  ms = wall - (londonParts(ms).wall - ms);
+  return ms;
+}
+const dateOfMs = ms => londonParts(ms).date;
+const dateOf = iso => dateOfMs(+new Date(iso));
+const timeOf = iso => londonParts(+new Date(iso)).time;
+const today = () => dateOfMs(Date.now());
+const nowISO = () => new Date().toISOString();
+const fromLocal = v => new Date(londonMs(v.slice(0, 10), v.slice(11, 16))).toISOString();
+const toLocal = iso => { const p = londonParts(+new Date(iso)); return p.date + "T" + p.time; };
+function addDays(date, n){ const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function datesBetween(a, b){ const out = []; for(let d = a; d <= b && out.length < 400; d = addDays(d, 1)) out.push(d); return out; }
+function shiftMonth(ym, n){ const [y, m] = ym.split("-").map(Number); return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7); }
+const fmtDay = date => DAYF.format(new Date(date + "T00:00:00Z"));
+const fmtMonth = ym => MONF.format(new Date(ym + "-01T00:00:00Z"));
+const fmtMon = ym => MONS.format(new Date(ym + "-01T00:00:00Z"));
+function dur(ms){
+  const m = Math.max(0, Math.round(ms / 60000));
+  if(m < 60) return m + " min";
+  const h = Math.floor(m / 60), r = m % 60;
+  if(h < 24) return h + " h" + (r ? " " + r + " min" : "");
+  return Math.floor(h / 24) + " d " + (h % 24) + " h";
+}
+const ago = iso => { const ms = Date.now() - +new Date(iso); return ms < 60000 ? "just now" : dur(ms) + " ago"; };
+function whenLabel(iso){ const d = dateOf(iso), t = timeOf(iso); return d === today() ? t : d === addDays(today(), -1) ? "yesterday " + t : fmtDay(d) + " " + t; }
+const hm = t => String(t || "").slice(0, 5);
+const mins = t => { const [h, m] = hm(t).split(":").map(Number); return h * 60 + m; };
+// Bed time is the night before the day it's logged on; after midnight works too.
+const sleepMins = d => d?.bed_time && d?.wake_time ? (mins(d.wake_time) - mins(d.bed_time) + 1440) % 1440 : null;
+const hrs = m => m == null ? "–" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+const pct = f => Math.round(f * 100) + "%";
+const defaultAt = date => !date || date === today() ? nowISO() : new Date(londonMs(date, "12:00")).toISOString();
+
+const dayParts = date => Object.fromEntries(DAYF.formatToParts(new Date(date + "T00:00:00Z")).map(x => [x.type, x.value]));
 // Date tile for a London date, or a range of them.
 function dateTile(first, last){
   const a = dayParts(first);
@@ -321,90 +460,49 @@ function dateTile(first, last){
 
 const svgIco = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
-  save: svgIco(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
-  restore: svgIco(`<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`),
-  clear: svgIco(`<path d="M18 6L6 18M6 6l12 12"/>`),
-  remove: svgIco(`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>`)
+  edit: svgIco(`<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>`),
+  remove: svgIco(`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>`),
+  log: svgIco(`<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>`),
+  calendar: svgIco(`<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>`),
+  stats: svgIco(`<path d="M5 20V11M12 20V5M19 20v-6"/>`)
 };
 const icoBtn = (act, icon, label, cls = "", data = "") =>
   `<button class="btn sm ico${cls}" data-act="${act}" ${data} title="${esc(label)}" aria-label="${esc(label)}">${ICON[icon]}</button>`;
 
-let toastTimer;
-function toast(msg){
+// The same wombat as tools/icon.mjs draws for the app icon.
+function wombat(size = 48, mood = "happy"){
+  const eyes = mood === "sleepy"
+    ? `<path d="M31 48q5 4 10 0M59 48q5 4 10 0" stroke="#1d1512" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="36" cy="47" r="4" fill="#1d1512"/><circle cx="64" cy="47" r="4" fill="#1d1512"/><circle cx="37.4" cy="45.6" r="1.3" fill="#fff"/><circle cx="65.4" cy="45.6" r="1.3" fill="#fff"/>`;
+  return `<svg class="wombat" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><ellipse cx="50" cy="98" rx="40" ry="16" fill="#6e5240"/><circle cx="24" cy="30" r="11" fill="#6e5240"/><circle cx="76" cy="30" r="11" fill="#6e5240"/><circle cx="24" cy="31" r="6" fill="#4d382b"/><circle cx="76" cy="31" r="6" fill="#4d382b"/><ellipse cx="50" cy="55" rx="35" ry="31" fill="#8a6a50"/><ellipse cx="50" cy="68" rx="21" ry="16" fill="#a8896b"/><circle cx="29" cy="64" r="5" fill="#e79bb0" opacity=".45"/><circle cx="71" cy="64" r="5" fill="#e79bb0" opacity=".45"/><ellipse cx="50" cy="61" rx="13" ry="9" fill="#2b211c"/><ellipse cx="45.5" cy="58.5" rx="3" ry="1.6" fill="#5a4a42"/>${eyes}<path d="M44 71a10 10 0 0 0 12 0" stroke="#4d382b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+// A toast can carry actions such as Undo: [[label, fn], ...].
+let toastTimer, toastActs = [];
+function toast(msg, acts = []){
   const t = $("#toast");
-  t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3500);
+  toastActs = acts.map(a => a[1]);
+  t.innerHTML = `<span>${esc(msg)}</span>` + acts.map((a, i) => `<button class="tact" data-act="toast" data-i="${i}">${esc(a[0])}</button>`).join("");
+  t.classList.toggle("acts", acts.length > 0);
+  t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), acts.length ? 7000 : 3500);
 }
 function friendly(e){
-  if(e.code === "P0004") return e.message;
+  if(e.code === "P0004" || e.code === "P0005") return e.message;
   if(!e.status) return "No connection: nothing was saved.";
   return "Couldn't save: " + e.message;
 }
 const typing = () => { const a = document.activeElement; return !!a && a.matches("input,select,textarea") && !!a.closest("#view,#sheet"); };
-
-// Trigram similarity, the same idea as Postgres pg_trgm: each word is
-// padded and cut into three-letter pieces, and the score is the share
-// of pieces two strings have in common. Copes with typos and partial
-// words; a plain substring match always counts.
-function grams(s){
-  const set = new Set();
-  for(const w of s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)){
-    const p = "  " + w + " ";
-    for(let i = 0; i < p.length - 2; i++) set.add(p.slice(i, i+3));
-  }
-  return set;
-}
-function sim(a, b){
-  const A = grams(a), B = grams(b);
-  if(!A.size || !B.size) return 0;
-  let n = 0; for(const g of A) if(B.has(g)) n++;
-  return n / (A.size + B.size - n);
-}
-function score(q, name){
-  const ql = q.toLowerCase().trim(), nl = name.toLowerCase();
-  if(nl.includes(ql)) return 1;
-  return Math.max(sim(ql, nl), ...nl.split(/[^a-z0-9]+/).filter(Boolean).map(w => sim(ql, w)));
-}
-
-// Name boxes: an input with data-suggest="<pool>" inside a .hold gets a
-// dropdown. SUGGEST gives the pool's names in their preferred order;
-// ONPICK runs after a row is tapped.
-const SUGGEST = { members: () => state.data?.members || [] };
-const ONPICK = { members: (inp, name) => toast(name + " picked.") };
-
-function suggest(inp){
-  const q = inp.value.trim(), order = (SUGGEST[inp.dataset.suggest] || (() => []))();
-  const rank = n => { const i = order.findIndex(m => sameName(m, n)); return i < 0 ? order.length : i; };
-  const list = q
-    ? uniqNames(order).map(n => ({ n, s:score(q, n) })).filter(x => x.s >= 0.3)
-        .sort((a,b) => b.s - a.s || rank(a.n) - rank(b.n) || a.n.localeCompare(b.n)).map(x => x.n)
-    : order;
-  const isNew = !!q && !list.some(n => sameName(n, q));
-  let box = inp.parentElement.querySelector(".sugg");
-  if(!list.length && !isNew){ box?.remove(); return; }
-  if(!box){ box = document.createElement("div"); box.className = "sugg"; box.setAttribute("role", "listbox"); inp.after(box); }
-  box.innerHTML = list.map(n => `<button type="button" class="opt" role="option" data-act="pick" data-name="${esc(n)}">${esc(n)}</button>`).join("")
-    + (isNew ? `<button type="button" class="opt add" role="option" data-act="pick" data-name="${esc(q)}">+ Not listed: add “${esc(q)}”</button>` : "");
-}
-
-// iOS keeps the page full height under the keyboard, so a name box's
-// dropdown ends up hidden. Scroll just enough to show it.
-function keepInView(inp){
-  const vv = window.visualViewport, hold = inp?.parentElement;
-  if(!vv || !hold || document.activeElement !== inp) return;
-  const r = hold.getBoundingClientRect(), box = hold.querySelector(".sugg");
-  const bottom = box ? Math.max(r.bottom, box.getBoundingClientRect().bottom) : r.bottom;
-  const top = Math.max($(".top").getBoundingClientRect().bottom, vv.offsetTop) + 8;
-  const dy = Math.min(bottom - (vv.offsetTop + vv.height - 8), r.top - top);
-  if(dy > 0) window.scrollBy(0, dy);
-}
 
 /* ---------- 3. State + data ---------- */
 const state = {
   me: SIGN_IN ? LS.json(K.me, null) : null, pin: SIGN_IN ? LS.get(K.pin) || "" : "",
   data: LS.json(K.cache, null), at: LS.get(K.cacheAt),
   tab: TABS.some(([id]) => id === LS.get(K.tab)) ? LS.get(K.tab) : TABS[0][0],
-  offline: false, open: new Set(), busy: new Set(), sheet: false, roster: null, newCode: null
+  offline: false, open: new Set(), busy: new Set(), sheet: null, roster: null, newCode: null,
+  out: LS.json(K.out, []).map(o => ({ ...o, inflight:false })), flushing: false,
+  month: today().slice(0, 7), statMonth: today().slice(0, 7), day: today(),
+  press: LS.json(K.press, null), sleep: null, sleepEdit: false, note: {}, charts: {}, v: null
 };
 
 const ready = () => !SIGN_IN || !!state.me;
@@ -422,17 +520,20 @@ async function load(){
     state.offline = true;
   }
   if(!typing()) render();
+  if(!state.offline && state.out.length) flush();
 }
 
 // One write at a time per thing; the button is disabled while it's in
-// flight, and the page reloads from the database afterwards.
-async function write(key, fn, btn){
+// flight, and the page reloads from the database afterwards. after() runs
+// only on success.
+async function write(key, fn, btn, after){
   if(state.busy.has(key)) return;
   state.busy.add(key);
   if(btn) btn.disabled = true;
-  try{ await fn(); }
+  try{ await fn(); after?.(); }
   catch(e){
     if(e.code === "P0003"){ state.busy.delete(key); return signOut("That code no longer works: sign in again."); }
+    if(e.code === "P0005") closeSheet();
     toast(friendly(e));
   }
   finally{ state.busy.delete(key); }
@@ -440,9 +541,41 @@ async function write(key, fn, btn){
   render();
 }
 
+// Outbox: quick logs (and deletes) are saved on the phone first and sent
+// in order. Every op is idempotent on its client-made id, so a resend is
+// harmless. Network and server trouble keeps the op; a refusal drops it.
+const saveOut = () => LS.set(K.out, JSON.stringify(state.out));
+const pendingOp = (fn, id) => state.out.find(o => o.fn === fn && o.args.p_id === id && !o.inflight);
+function dropOps(fn, id){ state.out = state.out.filter(o => o.inflight || !(o.fn === fn && o.args.p_id === id)); saveOut(); }
+function enqueue(op){
+  state.out.push({ ...op, at:Date.now(), inflight:false });
+  saveOut(); render(); flush();
+}
+async function flush(){
+  if(state.flushing || !ready() || !state.out.length) return;
+  state.flushing = true;
+  let sent = false;
+  try{
+    while(state.out.length && ready()){
+      const op = state.out[0];
+      op.inflight = true;
+      try{ await rpc(op.fn, op.args); sent = true; }
+      catch(e){
+        op.inflight = false;
+        if(e.code === "P0003"){ signOut("That code no longer works: sign in again."); return; }
+        if(!e.status || e.status >= 500 || e.status === 429) break;
+        toast(`Couldn't save ${op.what}: ${e.message}`);
+      }
+      state.out = state.out.filter(o => o !== op);
+      saveOut();
+    }
+  } finally { state.flushing = false; }
+  if(sent) await load(); else if(!typing()) render();
+}
+
 function signOut(msg){
-  [K.me, K.pin, K.cache, K.cacheAt].forEach(k => LS.del(k));
-  Object.assign(state, { me:null, pin:"", data:null, at:null, open:new Set(), sheet:false, roster:null, newCode:null });
+  [K.me, K.pin, K.cache, K.cacheAt, K.out].forEach(k => LS.del(k));
+  Object.assign(state, { me:null, pin:"", data:null, at:null, open:new Set(), sheet:null, roster:null, newCode:null, out:[], v:null, sleep:null, note:{} });
   render();
   if(msg) toast(msg);
 }
@@ -457,30 +590,466 @@ async function login(pin, btn){
     LS.set(K.me, JSON.stringify(state.me)); LS.set(K.pin, state.pin);
     state.data = null; render();
     await load();
+    loadPressure();
   }catch(e){ toast(e.status ? e.message : "No connection."); }
   finally{ btn.disabled = false; }
 }
 
+// Hourly sea-level pressure from Open-Meteo: 92 days back, 3 ahead.
+// Cached for an hour; London unless the phone's location was chosen.
+const getLoc = () => LS.json(K.loc, null) || { lat:51.5, lon:-0.1, name:"London" };
+async function loadPressure(force){
+  const loc = getLoc(), c = state.press;
+  if(!force && c?.pts && c.lat === loc.lat && c.lon === loc.lon && Date.now() - c.at < 3600e3) return;
+  try{
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&hourly=pressure_msl&past_days=92&forecast_days=3&timeformat=unixtime`);
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const pts = j.hourly.time.map((t, i) => [t * 1000, j.hourly.pressure_msl[i]]).filter(p => p[1] != null);
+    state.press = { at:Date.now(), lat:loc.lat, lon:loc.lon, pts };
+    LS.set(K.press, JSON.stringify(state.press));
+  }catch{ if(force) toast("Couldn't fetch the air pressure."); return; }
+  if(!typing()) render();
+}
+
+// Everything the views need, from the last load plus the outbox, so a
+// quick log shows at once. Times become ms: s start, m migraine from,
+// e end (null while it's going).
+function build(){
+  const d = state.data || {}, now = Date.now(), ms = x => x ? +new Date(x) : null;
+  let attacks = (d.attacks || []).map(a => ({ ...a, causes:a.causes || [] }));
+  let doses = (d.doses || []).slice();
+  for(const op of state.out){
+    const x = op.args;
+    if(op.fn === "add_attack" && !attacks.some(a => a.id === x.p_id))
+      attacks.push({ id:x.p_id, started_at:x.p_started_at, migraine_at:x.p_migraine_at, ended_at:x.p_ended_at, severity:x.p_severity, causes:x.p_causes || [], updated_at:null, queued:true });
+    else if(op.fn === "escalate")
+      attacks = attacks.map(a => a.id === x.p_id && !a.migraine_at ? { ...a, migraine_at:ms(x.p_at) < ms(a.started_at) ? a.started_at : x.p_at, queued:true } : a);
+    else if(op.fn === "del_attack"){
+      attacks = attacks.filter(a => a.id !== x.p_id);
+      doses = doses.map(o => o.attack_id === x.p_id ? { ...o, attack_id:null } : o);
+    }
+    else if(op.fn === "add_dose" && !doses.some(o => o.id === x.p_id))
+      doses.push({ id:x.p_id, item:x.p_item, taken_at:x.p_taken_at, attack_id:x.p_attack, note:x.p_note, queued:true });
+    else if(op.fn === "del_dose") doses = doses.filter(o => o.id !== x.p_id);
+  }
+  attacks = attacks.map(a => {
+    const s = ms(a.started_at), m = ms(a.migraine_at), e = ms(a.ended_at);
+    return { ...a, s, m, e, day:dateOfMs(s), last:dateOfMs(e ?? Math.max(now, s)) };
+  }).sort((a, b) => a.s - b.s);
+  doses = doses.map(o => ({ ...o, t:ms(o.taken_at), day:dateOf(o.taken_at) })).sort((a, b) => a.t - b.t);
+  const days = new Map((d.days || []).map(x => [x.day, { ...x, triggers:x.triggers || [] }]));
+  const notes = new Map(), byAttack = new Map(), cal = new Map();
+  const push = (map, k, v) => { if(!map.has(k)) map.set(k, []); map.get(k).push(v); };
+  for(const n of d.notes || []) push(notes, n.attack_id, n);
+  for(const o of doses) if(o.attack_id) push(byAttack, o.attack_id, o);
+  const cell = day => { if(!cal.has(day)) cal.set(day, { mig:false, head:false, items:[], attacks:[] }); return cal.get(day); };
+  for(const a of attacks){
+    const end = a.e ?? Math.max(now, a.s);
+    if(a.m == null || a.m > a.s) for(const day of datesBetween(a.day, dateOfMs(a.m ?? end))) cell(day).head = true;
+    if(a.m != null) for(const day of datesBetween(dateOfMs(a.m), dateOfMs(end))) cell(day).mig = true;
+    for(const day of datesBetween(a.day, a.last)) cell(day).attacks.push(a);
+  }
+  for(const o of doses){ const c = cell(o.day); if(!c.items.includes(o.item)) c.items.push(o.item); }
+  const migStarts = new Set(attacks.filter(a => a.m != null).map(a => dateOfMs(a.m)));
+  return { attacks, doses, days, notes, byAttack, cal, migStarts };
+}
+
+/* ---------- 3b. Actions ---------- */
+const openAttacks = () => state.v.attacks.filter(a => a.e == null).sort((x, y) => y.s - x.s);
+
+function logDose(k){
+  if(!state.v) return;
+  if(state.v.doses.some(x => x.item === k && Math.abs(Date.now() - x.t) < 20000)) return toast(item(k).label + " was logged a moment ago.");
+  const open = openAttacks()[0], id = uuid(), at = nowISO();
+  enqueue({ fn:"add_dose", what:item(k).label, args:{ p_id:id, p_item:k, p_taken_at:at, p_attack:open ? open.id : null, p_note:null } });
+  toast(`${item(k).label} logged at ${timeOf(at)}${open ? ", with this " + word(open) : ""}.`,
+    [["Undo", () => { removeAdd("add_dose", "del_dose", id); toast("Undone."); }], ["Change", () => openDose(id)]]);
+}
+
+function startAttack(kind){
+  const id = uuid(), at = nowISO();
+  enqueue({ fn:"add_attack", what:"the " + kind, args:{ p_id:id, p_started_at:at, p_migraine_at:kind === "migraine" ? at : null, p_ended_at:null, p_severity:null, p_causes:[] } });
+  toast(`${cap(kind)} logged from ${timeOf(at)}. Tap “It's over” when it ends.`,
+    [["Undo", () => { removeAdd("add_attack", "del_attack", id); toast("Undone."); }], ["Change", () => openAttack(id)]]);
+}
+function migraineNow(){
+  const open = openAttacks(), mig = open.find(a => a.m != null), head = open.find(a => a.m == null);
+  if(mig) return toast(`Migraine going since ${whenLabel(mig.started_at)}.`, [["It's over", () => openAttack(mig.id, null, null, true)]]);
+  if(head) return escalate(head);
+  startAttack("migraine");
+}
+function headacheNow(){
+  const a = openAttacks()[0];
+  if(a) return toast(`${KIND[kindOf(a)]} going since ${whenLabel(a.started_at)}.`, [["It's over", () => openAttack(a.id, null, null, true)]]);
+  startAttack("headache");
+}
+// A headache that becomes a migraine keeps its start; migraine_at is when it turned.
+function escalate(a){
+  const at = nowISO(), op = pendingOp("add_attack", a.id);
+  if(op){ op.args.p_migraine_at = at; saveOut(); render(); flush(); }
+  else enqueue({ fn:"escalate", what:"the migraine", args:{ p_id:a.id, p_at:at } });
+  toast(`Headache became a migraine at ${timeOf(at)}.`, [["Undo", () => unescalate(a.id)], ["Change", () => openAttack(a.id)]]);
+}
+function unescalate(id){
+  const op = pendingOp("add_attack", id);
+  if(op){ op.args.p_migraine_at = null; saveOut(); render(); toast("Undone."); return; }
+  if(pendingOp("escalate", id)){ dropOps("escalate", id); render(); toast("Undone."); return; }
+  const a = state.v.attacks.find(x => x.id === id);
+  if(a) patchAttack(a, { p_migraine_at:null });
+}
+// Change some fields of an episode: in the outbox if it hasn't gone yet,
+// otherwise a save that refuses if someone else changed it meanwhile.
+function patchAttack(a, fields, btn){
+  const op = pendingOp("add_attack", a.id);
+  if(op){ Object.assign(op.args, fields); saveOut(); render(); flush(); return; }
+  if(state.out.some(o => o.fn === "add_attack" && o.args.p_id === a.id)) return toast("Still sending: try again in a moment.");
+  const args = { p_id:a.id, p_seen:a.updated_at, p_started_at:a.started_at, p_migraine_at:a.migraine_at, p_ended_at:a.ended_at, p_severity:a.severity, p_causes:a.causes, ...fields };
+  write("attack:" + a.id, async () => { await rpc("save_attack", args); dropOps("escalate", a.id); }, btn);
+}
+// Take back an add: drop it from the outbox if it hasn't gone, else queue a delete.
+function removeAdd(addFn, delFn, id){
+  if(pendingOp(addFn, id)){
+    dropOps(addFn, id);
+    if(addFn === "add_attack"){
+      dropOps("escalate", id);
+      state.out.forEach(o => { if(o.fn === "add_dose" && o.args.p_attack === id && !o.inflight) o.args.p_attack = null; });
+      saveOut();
+    }
+    render();
+  } else enqueue({ fn:delFn, what:"the delete", args:{ p_id:id } });
+}
+function postNote(id, btn){
+  const body = (state.note[id] || "").trim();
+  if(!body) return toast("Write something first.");
+  if(state.out.some(o => o.fn === "add_attack" && o.args.p_id === id)) return toast("Still sending this one: try again in a moment.");
+  write("note:" + id, () => rpc("add_note", { p_id:uuid(), p_attack:id, p_body:body }), btn, () => { state.note[id] = ""; });
+}
+function saveSleep(btn){
+  const s = state.sleep, t = today(), row = state.v.days.get(t);
+  if(!s?.bed || !s?.wake) return toast("Pick both times.");
+  write("day:" + t, () => rpc("save_day", { p_day:t, p_seen:row?.updated_at ?? null, p_fields:{ bed_time:s.bed, wake_time:s.wake } }), btn,
+    () => { state.sleepEdit = false; state.sleep = null; });
+}
+
 /* ---------- 4. Render ---------- */
+const closeBtn = label => `<button class="btn sm ghost" data-act="close-sheet">${label}</button>`;
+const emptyW = (msg, mood = "happy") => `<div class="empty">${wombat(64, mood)}<div>${esc(msg)}</div></div>`;
+const statTile = (label, value, sub) => `<div class="stat"><span class="stat-l">${esc(label)}</span><b>${esc(String(value))}</b>${sub ? `<span class="stat-s">${esc(sub)}</span>` : ""}</div>`;
+const hbar = (label, n, frac, c, base) => `<div class="hbar"><span class="lab">${c ? `<i class="dot" style="--c:${c}"></i>` : ""}${esc(label)}</span><span class="track"><i style="width:${Math.round(Math.min(1, frac) * 100)}%;${c ? `--c:${c}` : ""}"></i>${base != null ? `<b class="base" style="left:${Math.round(base * 100)}%"></b>` : ""}</span><span class="n">${esc(String(n))}</span></div>`;
+const kv = (k, v) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+
+function bigDose(k){
+  const mine = state.v.doses.filter(x => x.item === k), last = mine[mine.length - 1];
+  const n = mine.filter(x => Date.now() - x.t < 864e5 && x.t <= Date.now()).length;
+  const sub = last ? `Last ${ago(last.taken_at)}${n ? " · " + n + " in 24 h" : ""}` : "Nothing logged yet";
+  return `<button class="big" data-act="dose" data-k="${k}" style="--c:${colour(k)}"><i class="dot"></i><span class="big-l">Just took a ${esc(item(k).short)}</span><span class="big-s">${esc(sub)}</span></button>`;
+}
+
+function doseRow(x){
+  const a = x.attack_id ? state.v.attacks.find(y => y.id === x.attack_id) : null;
+  const meta = [whenLabel(x.taken_at), a ? "for the " + word(a) : "", x.note || "", x.queued ? "not sent yet" : ""].filter(Boolean).join(" · ");
+  return `<div class="item"><i class="dot" style="--c:${colour(x.item)}"></i><span class="iname">${esc(item(x.item).label)}<span class="meta">${esc(meta)}</span></span>${icoBtn("edit-dose", "edit", "Edit", " ghost", `data-id="${x.id}"`)}</div>`;
+}
+
+function notesHtml(a){
+  const list = state.v.notes.get(a.id) || [];
+  return `${list.length ? `<div class="gnotes">${list.map(n => `<div class="note"><span class="nbody">${esc(n.body)}</span><span class="nby">${esc(whenLabel(n.created_at))}</span>${icoBtn("del-note", "remove", "Delete note", " ghost", `data-id="${n.id}"`)}</div>`).join("")}</div>` : ""}
+  <div class="cmts"><div class="crow"><textarea data-note="${a.id}" rows="1" maxlength="2000" placeholder="Add a note…">${esc(state.note[a.id] || "")}</textarea><button class="btn sm" data-act="note" data-id="${a.id}">Post</button></div></div>`;
+}
+
+// One episode. live: an open one on the Log tab, always expanded.
+function attackCard(a, live){
+  const id = "a:" + a.id, open = live || state.open.has(id), k = kindOf(a);
+  const rail = a.m != null ? "var(--c-mig)" : "var(--c-head)";
+  const when = a.e == null
+    ? `Since ${whenLabel(a.started_at)} · ${dur(Date.now() - a.s)} so far`
+    : `${whenLabel(a.started_at)} – ${dateOfMs(a.e) === a.day ? timeOf(a.ended_at) : whenLabel(a.ended_at)} · ${dur(a.e - a.s)}`;
+  const doses = state.v.byAttack.get(a.id) || [], notes = state.v.notes.get(a.id) || [];
+  const sev = SEVERITY.find(([v]) => v === a.severity);
+  const tags = [
+    sev ? `<span class="tag acc">${sev[1]}</span>` : "",
+    k === "turned" ? `<span class="tag soft">Migraine from ${esc(timeOf(a.migraine_at))}</span>` : "",
+    doses.length ? `<span class="tag soft">${doses.length} ${doses.length === 1 ? "dose" : "doses"}</span>` : "",
+    notes.length ? `<span class="tag soft">${notes.length} ${notes.length === 1 ? "note" : "notes"}</span>` : "",
+    a.queued ? `<span class="tag warn">Not sent yet</span>` : "",
+    a.e == null && Date.now() - a.s > 864e5 ? `<span class="tag warn">Still going?</span>` : ""
+  ].join("");
+  const head = `${dateTile(a.day, a.last)}<span class="gmain"><span class="title">${KIND[k]}</span><span class="when">${esc(when)}</span>${tags ? `<span class="tags">${tags}</span>` : ""}</span>`;
+  return `<section class="gcard${live ? " hi" : ""}" style="--rail:${rail}">
+    ${live ? `<div class="ghead static">${head}</div>` : `<button class="ghead" data-act="toggle" data-id="${id}" aria-expanded="${open}">${head}</button>`}
+    ${a.e == null ? `<div class="gquick"><button class="btn primary" data-act="over" data-id="${a.id}">It's over</button>${k === "headache" ? `<button class="btn" data-act="turn" data-id="${a.id}">It's become a migraine</button>` : ""}</div>` : ""}
+    ${open ? `<div class="gbody">
+      <div class="seg wide">${SEVERITY.map(([v, l]) => `<button class="${a.severity === v ? "on" : ""}" data-act="sev" data-id="${a.id}" data-v="${v}">${l}</button>`).join("")}</div>
+      ${doses.length ? `<div class="group">${doses.map(doseRow).join("")}</div>` : ""}
+      ${a.causes.length ? `<div class="tags">${a.causes.map(c => `<span class="tag soft">${esc(trigLabel(c))}</span>`).join("")}</div>` : ""}
+      <div class="acts"><button class="btn sm" data-act="add-dose" data-attack="${a.id}">+ Medicine</button><button class="btn sm" data-act="edit-attack" data-id="${a.id}">Times and causes</button></div>
+    </div>
+    ${notesHtml(a)}` : ""}
+  </section>`;
+}
+
+function chipGrid(field, on, marked = []){
+  return TRIGGERS.map(([g, list]) => `<span class="flabel">${esc(g)}</span><div class="pick">${list.map(([k, l]) =>
+    `<button type="button" class="${on.includes(k) ? "on" : ""}" aria-pressed="${on.includes(k)}" data-act="chip" data-f="${field}" data-v="${k}">${esc(l)}${marked.includes(k) ? `<i class="mk" title="Logged that day"></i>` : ""}</button>`).join("")}</div>`).join("");
+}
+
+function sleepCard(){
+  const V = state.v, row = V.days.get(today());
+  if(row?.bed_time && row?.wake_time && !state.sleepEdit)
+    return `<div class="sleep done">${wombat(34, "sleepy")}<span>Last night <b>${esc(hm(row.bed_time))} – ${esc(hm(row.wake_time))}</b> · ${esc(hrs(sleepMins(row)))}</span><button class="btn sm ghost" data-act="sleep-edit">Edit</button></div>`;
+  if(!state.sleep){
+    const last = [...V.days.values()].reverse().find(d => d.bed_time && d.wake_time);
+    state.sleep = { bed:hm(row?.bed_time) || hm(last?.bed_time) || "23:00", wake:hm(row?.wake_time) || hm(last?.wake_time) || "07:00" };
+  }
+  return `<section class="card sleep">
+    <div class="sleep-h">${wombat(40, "sleepy")}<div><strong>Last night's sleep</strong><div class="mute small">Log it every night, migraine or not.</div></div></div>
+    <div class="row2"><label class="flabel">Went to bed<input type="time" data-sleep="bed" value="${esc(state.sleep.bed)}"></label><label class="flabel">Woke up<input type="time" data-sleep="wake" value="${esc(state.sleep.wake)}"></label></div>
+    <button class="btn primary wide" data-act="sleep-save">Save</button>
+  </section>`;
+}
+
+function todayHtml(){
+  const V = state.v, t = today(), row = V.days.get(t);
+  const doses = V.doses.filter(x => x.day === t).reverse();
+  const done = (V.cal.get(t)?.attacks || []).filter(a => a.e != null);
+  return `<h3 class="ghd">Today</h3>
+  <button class="trig" data-act="edit-day" data-date="${t}"><span><b>Triggers, food and screens</b><span class="mute small">${row?.triggers?.length ? esc(row.triggers.map(trigLabel).join(", ")) : "Nothing logged yet: tap to add"}</span></span></button>
+  ${doses.length ? `<div class="group">${doses.map(doseRow).join("")}</div>` : ""}
+  ${done.map(a => attackCard(a, false)).join("")}`;
+}
+
+function nearest(pts, t){
+  let lo = 0, hi = pts.length - 1;
+  while(hi - lo > 1){ const mid = (lo + hi) >> 1; if(pts[mid][0] < t) lo = mid; else hi = mid; }
+  return Math.abs(pts[lo][0] - t) <= Math.abs(pts[hi][0] - t) ? lo : hi;
+}
+// Line chart of [ms, value] points. Tapping reads a value into the
+// chart's .readout; state.charts keeps what the pointer handler needs.
+function lineChart(id, pts, o){
+  const W = 340, H = 150, L = 34, R = 10, T = 12, B = 22;
+  const t0 = pts[0][0], t1 = Math.max(pts[pts.length - 1][0], t0 + 1);
+  const ps = pts.map(p => p[1]), lo = Math.floor(Math.min(...ps) - 1), hi = Math.ceil(Math.max(...ps) + 1), mid = Math.round((lo + hi) / 2);
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R);
+  const y = p => T + (hi - p) / Math.max(1, hi - lo) * (H - T - B);
+  const d = pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+  const dotAt = (t, r, fill) => { const p = pts[nearest(pts, t)]; return `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="${r}" fill="${fill}" stroke="var(--card)" stroke-width="2"/>`; };
+  state.charts[id] = { pts, t0, t1, W, L, R, x, fmt:o.fmt };
+  return `<svg viewBox="0 0 ${W} ${H}" data-chart="${id}" role="img" aria-label="${esc(o.label)}">
+    ${o.band ? `<rect x="${x(o.band[0]).toFixed(1)}" y="${T}" width="${(x(o.band[1]) - x(o.band[0])).toFixed(1)}" height="${H - T - B}" rx="4" fill="var(--purple)" opacity=".16"/>` : ""}
+    ${[hi, mid, lo].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`).join("")}
+    ${(o.ticks || []).map(([t, l, on]) => `<text class="ax${on ? " on" : ""}" x="${x(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`).join("")}
+    <path d="${d}" fill="none" stroke="var(--lilac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${(o.marks || []).map(t => dotAt(t, 4.5, "var(--c-mig)")).join("")}
+    ${o.now != null ? dotAt(o.now, 5, "var(--purple)") : ""}
+    <line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
+    <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>
+  </svg>`;
+}
+const pressFmt = p => `${fmtDay(dateOfMs(p[0]))} ${londonParts(p[0]).time} · ${Math.round(p[1])} hPa`;
+
+function pressureCard(){
+  const all = state.press?.pts, head = `<h3 class="ghd">Air pressure</h3>`;
+  if(!all?.length) return head + `<p class="mute small">The pressure trend shows once the phone has a connection.</p>`;
+  const t = today(), a = londonMs(addDays(t, -4)), b = londonMs(addDays(t, 3));
+  const pts = all.filter(p => p[0] >= a && p[0] < b);
+  if(pts.length < 2) return head + `<p class="mute small">No pressure readings for this week yet.</p>`;
+  const now = Date.now(), pNow = all[nearest(all, now)][1], dlt = Math.round(pNow - all[nearest(all, now - 864e5)][1]);
+  const trend = dlt <= -3 ? "Falling" : dlt >= 3 ? "Rising" : "Steady";
+  const ticks = [-4, -3, -2, -1, 0, 1, 2].map(i => { const d = addDays(t, i); return [londonMs(d, "12:00"), i === 0 ? "Today" : fmtDay(d).slice(0, 3), i === 0]; });
+  return head + `<div class="chart">
+    <div class="phead"><b>${Math.round(pNow)} hPa</b><span>${trend}${dlt ? ` · ${dlt > 0 ? "up" : "down"} ${Math.abs(dlt)} in 24 h` : ""}</span>${dlt <= -5 ? `<span class="tag warn">Big drop</span>` : ""}</div>
+    <div class="readout mute">${esc(getLoc().name)} · tap the line for a reading</div>
+    ${lineChart("p7", pts, { label:"Air pressure over the last four days and the next two, today highlighted", band:[londonMs(t), londonMs(addDays(t, 1))], ticks, now, fmt:pressFmt })}
+  </div>`;
+}
+
+const factCard = () => `<div class="womb">${wombat(52)}<span><b>Wombat fact</b>${esc(FACTS[Math.floor(Date.now() / 864e5) % FACTS.length])}</span></div>`;
+
+const legendHtml = () => `<div class="legend"><span><i class="sw" style="--c:var(--c-mig)"></i>Migraine</span><span><i class="sw bar" style="--c:var(--c-head)"></i>Headache</span>${ITEMS.map(i => `<span><i class="sw dotsw" style="--c:${colour(i.k)}"></i>${esc(i.label)}</span>`).join("")}<span><i class="sw dotsw" style="--c:var(--c-other)"></i>Other</span></div>`;
+
+function dayPanel(date){
+  const V = state.v, t = today(), row = V.days.get(date), atts = V.cal.get(date)?.attacks || [], doses = V.doses.filter(x => x.day === date), future = date > t;
+  const parts = [];
+  if(row?.bed_time || row?.wake_time){ const sm = sleepMins(row); parts.push(kv("Sleep", `${hm(row.bed_time) || "?"} – ${hm(row.wake_time) || "?"}${sm != null ? " · " + hrs(sm) : ""}`)); }
+  if(row?.triggers?.length) parts.push(`<div class="tags">${row.triggers.map(k => `<span class="tag soft">${esc(trigLabel(k))}</span>`).join("")}</div>`);
+  if(row?.stress) parts.push(kv("Stress", row.stress));
+  if(row?.screen_hours != null) parts.push(kv("Screens", row.screen_hours + " h"));
+  if(row?.food) parts.push(kv("Ate", row.food));
+  if(row?.notes) parts.push(kv("Notes", row.notes));
+  return `<div class="dayhead"><h3>${esc(fmtDay(date))}</h3>${date !== t ? `<button class="linkbtn" data-act="cal-today">Today</button>` : ""}</div>
+  ${future ? `<p class="mute small">That's in the future.</p>` : `<div class="acts"><button class="btn sm" data-act="add-attack" data-date="${date}" data-kind="migraine">+ Migraine</button><button class="btn sm" data-act="add-attack" data-date="${date}" data-kind="headache">+ Headache</button><button class="btn sm" data-act="add-dose" data-date="${date}">+ Medicine</button></div>`}
+  ${atts.map(a => attackCard(a, false)).join("")}
+  ${doses.length ? `<div class="group">${doses.map(doseRow).join("")}</div>` : ""}
+  ${future ? "" : `<button class="trig" data-act="edit-day" data-date="${date}" style="margin-top:12px"><span><b>Sleep, triggers and food</b><span class="mute small">${parts.length ? "Tap to change" : "Nothing logged: tap to add"}</span></span></button>`}
+  ${parts.length ? `<div class="card daylog">${parts.join("")}</div>` : ""}
+  ${!atts.length && !doses.length && !parts.length && !future ? emptyW("Nothing logged this day.", "sleepy") : ""}`;
+}
+
+function monthNums(ym){
+  const V = state.v;
+  let mig = 0, head = 0;
+  for(const [date, c] of V.cal) if(date.startsWith(ym)){ if(c.mig) mig++; else if(c.head) head++; }
+  const eps = V.attacks.filter(a => a.day.startsWith(ym)), done = eps.filter(a => a.e != null);
+  const items = new Map();
+  for(const x of V.doses) if(x.day.startsWith(ym)) items.set(x.item, (items.get(x.item) || 0) + 1);
+  return { mig, head, eps, migEps:eps.filter(a => a.m != null).length, avg:done.length ? done.reduce((s, a) => s + a.e - a.s, 0) / done.length : null, items };
+}
+
+function barsSvg(months){
+  const W = 340, H = 150, L = 24, R = 4, T = 10, B = 20;
+  const top = Math.ceil(Math.max(4, ...months.flatMap(m => [m.mig, m.head])) / 4) * 4;
+  const gw = (W - L - R) / months.length, bw = Math.max(3, Math.min(10, (gw - 6) / 2));
+  const y = v => T + (1 - v / top) * (H - T - B), base = H - B;
+  const bar = (x, v, c) => {
+    if(!v) return "";
+    const yt = y(v), r = Math.min(3, bw / 2, base - yt), f = n => n.toFixed(1);
+    return `<path d="M${f(x)} ${base}V${f(yt + r)}Q${f(x)} ${f(yt)} ${f(x + r)} ${f(yt)}H${f(x + bw - r)}Q${f(x + bw)} ${f(yt)} ${f(x + bw)} ${f(yt + r)}V${base}Z" fill="${c}"/>`;
+  };
+  let g = [0, top / 2, top].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 5}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join("");
+  months.forEach((m, i) => {
+    const x0 = L + i * gw + (gw - 2 * bw - 2) / 2;
+    g += bar(x0, m.mig, "var(--c-mig)") + bar(x0 + bw + 2, m.head, "var(--c-head)");
+    g += `<text class="ax" x="${(L + i * gw + gw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(fmtMon(m.ym))}</text>`;
+    g += `<rect x="${(L + i * gw).toFixed(1)}" y="0" width="${gw.toFixed(1)}" height="${H}" fill="transparent" data-tip="${esc(`${fmtMonth(m.ym)}: ${m.mig} migraine ${m.mig === 1 ? "day" : "days"}, ${m.head} headache-only`)}"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Migraine days and headache-only days per month for the last 12 months">${g}</svg>`;
+}
+
+function trendHtml(){
+  const end = today().slice(0, 7), months = [];
+  for(let i = 11; i >= 0; i--){ const ym = shiftMonth(end, -i); months.push({ ym, ...monthNums(ym) }); }
+  const rows = months.slice().reverse().map(m => {
+    const s = m.items.get("sumi") || 0, p = m.items.get("para") || 0, o = [...m.items.values()].reduce((a, b) => a + b, 0) - s - p;
+    return `<tr><td>${esc(fmtMon(m.ym))} ${m.ym.slice(2, 4)}</td><td>${m.mig}</td><td>${m.head}</td><td>${s}</td><td>${p}</td><td>${o}</td></tr>`;
+  }).join("");
+  return `<div class="chart"><div class="legend"><span><i class="sw" style="--c:var(--c-mig)"></i>Migraine days</span><span><i class="sw" style="--c:var(--c-head)"></i>Headache-only days</span></div>
+    <div class="readout mute">Tap a month for its numbers</div>${barsSvg(months)}</div>
+  <details class="more-t"><summary>Show as a table</summary><table class="tbl"><thead><tr><th>Month</th><th>Migraine</th><th>Headache</th><th>Sumi</th><th>Para</th><th>Other</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
+// For each trigger logged on 3+ days in the last 6 months: how often a
+// migraine started that day or the next, against the rate on all logged days.
+function linkHtml(){
+  const V = state.v, t = today(), since = addDays(t, -180);
+  const rows = [...V.days.values()].filter(d => d.day >= since && d.day <= t);
+  if(rows.length < 10) return emptyW("Log triggers on at least 10 days to see which ones go with migraines.");
+  const hit = d => V.migStarts.has(d.day) || V.migStarts.has(addDays(d.day, 1));
+  const base = rows.filter(hit).length / rows.length;
+  const list = [...TRIG.keys()].map(k => { const ds = rows.filter(d => d.triggers.includes(k)); return { k, n:ds.length, r:ds.length ? ds.filter(hit).length / ds.length : 0 }; })
+    .filter(x => x.n >= 3).sort((a, b) => b.r - a.r).slice(0, 10);
+  if(!list.length) return `<p class="mute small">No trigger has been logged on 3 or more days yet.</p>`;
+  return `<p class="mute small">How often a migraine started that day or the next. The line marks the usual rate on any logged day (${pct(base)}). Patterns, not proof.</p>
+  <div class="group">${list.map(x => hbar(trigLabel(x.k), `${pct(x.r)} · ${x.n} days`, x.r, null, base)).join("")}</div>`;
+}
+
+function causesHeat(){
+  const V = state.v, end = today().slice(0, 7), months = [5, 4, 3, 2, 1, 0].map(i => shiftMonth(end, -i));
+  const eps = V.attacks.filter(a => a.day.slice(0, 7) >= months[0]);
+  const tot = new Map(); eps.forEach(a => a.causes.forEach(k => tot.set(k, (tot.get(k) || 0) + 1)));
+  const top = [...tot].sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+  if(!top.length) return `<p class="mute small">Pick possible causes on an episode (Times and causes) to see them here.</p>`;
+  const cnt = (k, ym) => eps.filter(a => a.day.startsWith(ym) && a.causes.includes(k)).length;
+  const max = Math.max(1, ...top.flatMap(k => months.map(ym => cnt(k, ym))));
+  return `<div class="chart"><table class="heat"><thead><tr><th></th>${months.map(ym => `<th>${esc(fmtMon(ym))}</th>`).join("")}</tr></thead><tbody>${top.map(k => `<tr><th>${esc(trigLabel(k))}</th>${months.map(ym => {
+    const c = cnt(k, ym);
+    return `<td style="background:${c ? `color-mix(in srgb,var(--purple) ${Math.round(15 + 40 * c / max)}%,var(--card))` : "var(--wash)"}">${c || ""}</td>`;
+  }).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function pressureStats(){
+  const all = state.press?.pts, V = state.v, now = Date.now();
+  if(!all?.length) return `<p class="mute small">Needs a connection to fetch the pressure history.</p>`;
+  const past = all.filter(p => p[0] <= now);
+  if(past.length < 48) return `<p class="mute small">Not enough pressure history yet.</p>`;
+  const t0 = past[0][0];
+  const big = past.map((p, i) => { if(i < 24) return false; let mx = -Infinity; for(let j = i - 24; j <= i; j++) mx = Math.max(mx, past[j][1]); return mx - p[1] >= 5; });
+  const baseN = big.filter(Boolean).length, baseD = past.length - 24;
+  const starts = V.attacks.filter(a => a.m != null && a.m >= t0 + 864e5 && a.m <= now).map(a => a.m);
+  const hits = starts.filter(t => big[nearest(past, t)]).length;
+  const marks = V.attacks.filter(a => a.m != null && a.m >= t0 && a.m <= now).map(a => a.m);
+  const ticks = [];
+  for(let ym = shiftMonth(dateOfMs(t0).slice(0, 7), 1); ym <= today().slice(0, 7); ym = shiftMonth(ym, 1)) ticks.push([londonMs(ym + "-01"), fmtMon(ym)]);
+  return `<div class="chart"><div class="legend"><span><i class="sw bar" style="--c:var(--lilac)"></i>Pressure (hPa)</span><span><i class="sw dotsw" style="--c:var(--c-mig)"></i>Migraine started</span></div>
+    <div class="readout mute">Tap the line for a reading</div>
+    ${lineChart("p90", past, { label:"Air pressure over the last three months with migraine starts marked", marks, ticks, fmt:pressFmt })}</div>
+  ${starts.length ? `<p class="small">${hits} of ${starts.length} migraines in this stretch started within a day of a pressure drop of 5 hPa or more. Drops like that were happening ${pct(baseN / Math.max(1, baseD))} of the time.</p>` : `<p class="mute small">No migraines in the last three months to compare.</p>`}`;
+}
+
 const VIEWS = {
-  home: () => {
-    const id = "start", open = state.open.has(id), n = (state.data.members || []).length;
-    return `<div class="bar"><span class="mute small">${state.at ? "Loaded " + esc(ago(state.at)) : "Loaded earlier"}</span></div>
-    <section class="gcard">
-      <button class="ghead" data-act="toggle" data-id="${id}" aria-expanded="${open}">
-        ${dateTile(londonParts(Date.now()).date)}
-        <span class="gmain">
-        <span class="title">${state.me ? "Hello " + esc(state.me.name) : "Hello"}</span>
-        <span class="when">${state.me ? "Signed in and connected" : "Connected"}</span>
-        <span class="tags"><span class="tag acc">Template</span>${SIGN_IN ? `<span class="tag soft">${n} with codes</span>` : ""}</span>
-        </span>
-      </button>
-      ${open ? `<div class="gbody">
-        <p class="mute small">Build the first tab here: add it to TABS and VIEWS, and its data to ${esc(P)}load in SQL. The parts are listed in HANDOFF §8 (Look &amp; Feel).</p>
-        <div class="flabel">Name box</div>
-        <span class="hold"><input data-suggest="members" placeholder="Who?" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done" maxlength="60"></span>
-      </div>` : ""}
-    </section>`;
+  log: () => {
+    const V = state.v, open = openAttacks(), mig = open.find(a => a.m != null), head = open.find(a => a.m == null);
+    const lastOf = test => { for(let i = V.attacks.length - 1; i >= 0; i--) if(test(V.attacks[i])) return V.attacks[i]; return null; };
+    const lm = lastOf(a => a.m != null), lh = lastOf(a => a.m == null);
+    const migSub = mig ? `Going since ${whenLabel(mig.started_at)}` : head ? "Turns the headache into a migraine" : lm ? "Last " + ago(lm.started_at) : "Tap when it starts";
+    const headSub = head ? `Going since ${whenLabel(head.started_at)}` : mig ? "A migraine is going" : lh ? "Last " + ago(lh.started_at) : "Tap when it starts";
+    return `<div class="quick">
+      ${bigDose("para")}${bigDose("sumi")}
+      <button class="big${mig ? " live" : ""}" data-act="migraine-now" style="--c:var(--c-mig)"><i class="dot"></i><span class="big-l">I've got a migraine</span><span class="big-s">${esc(migSub)}</span></button>
+      <button class="big${head ? " live" : ""}" data-act="headache-now" style="--c:var(--c-head)"><i class="dot"></i><span class="big-l">I've got a headache</span><span class="big-s">${esc(headSub)}</span></button>
+    </div>
+    <div class="pills">${MORE.map(k => `<button class="pill" data-act="dose" data-k="${k}" style="--c:${colour(k)}"><i class="dot"></i>${esc(item(k).label)}</button>`).join("")}<button class="pill" data-act="other">+ Something else</button></div>
+    ${open.map(a => attackCard(a, true)).join("")}
+    ${sleepCard()}
+    ${todayHtml()}
+    ${pressureCard()}
+    ${factCard()}`;
+  },
+
+  calendar: () => {
+    const V = state.v, ym = state.month, [y, m] = ym.split("-").map(Number), t = today();
+    const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    let cells = `<span class="cd blank"></span>`.repeat(lead);
+    for(let d = 1; d <= n; d++){
+      const date = `${ym}-${String(d).padStart(2, "0")}`, c = V.cal.get(date), items = c?.items || [];
+      const cls = ["cd", c?.mig && "mig", c?.head && "head", date === t && "today", date === state.day && "sel", date > t && "future"].filter(Boolean).join(" ");
+      const said = [c?.mig && "migraine", c?.head && "headache", ...items.map(k => item(k).label)].filter(Boolean);
+      cells += `<button class="${cls}" data-act="cal-day" data-date="${date}" aria-label="${esc(fmtDay(date) + (said.length ? ": " + said.join(", ") : ""))}">${d}<span class="dots">${items.slice(0, 4).map(k => `<i style="--c:${colour(k)}"></i>`).join("")}${items.length > 4 ? `<i class="plus">+</i>` : ""}</span></button>`;
+    }
+    return `<div class="calhead"><button class="btn ico" data-act="month" data-d="-1" aria-label="Previous month">‹</button><h2>${esc(fmtMonth(ym))}</h2><button class="btn ico" data-act="month" data-d="1" aria-label="Next month">›</button></div>
+    <div class="cal">${["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(w => `<span class="wd">${w}</span>`).join("")}${cells}</div>
+    ${legendHtml()}
+    ${dayPanel(state.day)}`;
+  },
+
+  stats: () => {
+    const V = state.v, ym = state.statMonth, cur = monthNums(ym), prev = monthNums(shiftMonth(ym, -1)), pm = fmtMon(shiftMonth(ym, -1));
+    const diff = cur.mig - prev.mig, cmp = diff === 0 ? `Same as ${pm}` : `${Math.abs(diff)} ${diff > 0 ? "more" : "fewer"} than ${pm}`;
+    const meds = [...cur.items].sort((a, b) => b[1] - a[1]), mmax = Math.max(1, ...cur.items.values());
+    const rows = [...V.days.values()].filter(d => d.day.startsWith(ym));
+    const tc = new Map(); rows.forEach(d => d.triggers.forEach(k => tc.set(k, (tc.get(k) || 0) + 1)));
+    const trig = [...tc].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const cc = new Map(); cur.eps.forEach(a => a.causes.forEach(k => cc.set(k, (cc.get(k) || 0) + 1)));
+    const causes = [...cc].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const avg = a => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : null;
+    const sl = rows.map(sleepMins).filter(x => x != null), slm = rows.filter(d => V.migStarts.has(d.day)).map(sleepMins).filter(x => x != null);
+    return `<div class="calhead"><button class="btn ico" data-act="smonth" data-d="-1" aria-label="Previous month">‹</button><h2>${esc(fmtMonth(ym))}</h2><button class="btn ico" data-act="smonth" data-d="1" aria-label="Next month">›</button></div>
+    <div class="stats">
+      ${statTile("Migraine days", cur.mig, cmp)}
+      ${statTile("Headache-only days", cur.head, "")}
+      ${statTile("Episodes", cur.eps.length, `${cur.migEps} migraine, ${cur.eps.length - cur.migEps} headache`)}
+      ${statTile("Average length", cur.avg == null ? "–" : dur(cur.avg), "start to end")}
+      ${statTile("Sumatriptan", cur.items.get("sumi") || 0, "doses")}
+      ${statTile("Paracetamol", cur.items.get("para") || 0, "doses")}
+    </div>
+    <h3 class="ghd">Medicines and measures</h3>
+    ${meds.length ? `<div class="group">${meds.map(([k, c]) => hbar(item(k).label, c, c / mmax, colour(k))).join("")}</div>` : emptyW("Nothing taken this month.")}
+    <h3 class="ghd">Triggers logged</h3>
+    ${trig.length ? `<div class="group">${trig.map(([k, c]) => hbar(trigLabel(k), `${c} of ${rows.length} days`, c / rows.length)).join("")}</div>` : `<p class="mute small">No triggers logged this month.</p>`}
+    <h3 class="ghd">What seemed to cause them</h3>
+    ${causes.length ? `<div class="group">${causes.map(([k, c]) => hbar(trigLabel(k), `${c} of ${cur.eps.length}`, c / cur.eps.length)).join("")}</div>` : `<p class="mute small">None picked yet. Open an episode and tap “Times and causes”.</p>`}
+    <h3 class="ghd">Sleep</h3>
+    <div class="stats">${statTile("Average night", hrs(avg(sl)), sl.length + " nights logged")}${statTile("Night before a migraine", hrs(avg(slm)), slm.length + " nights")}</div>
+    <h3 class="ghd">Episodes this month</h3>
+    ${cur.eps.length ? cur.eps.slice().reverse().map(a => attackCard(a, false)).join("") : emptyW("No migraines or headaches this month.")}
+    <h3 class="ghd">Last 12 months</h3>
+    ${trendHtml()}
+    <h3 class="ghd">Triggers and migraines</h3>
+    ${linkHtml()}
+    <h3 class="ghd">Causes over time</h3>
+    ${causesHeat()}
+    <h3 class="ghd">Pressure and migraines</h3>
+    ${pressureStats()}`;
   }
 };
 
@@ -490,25 +1059,31 @@ function render(){
   const who = $("#who");
   who.hidden = !state.me; who.textContent = state.me ? state.me.name : "";
   const nav = $("#tabs");
-  nav.hidden = !ready() || TABS.length < 2;
+  nav.hidden = !ready() || !state.data;
   nav.innerHTML = TABS.map(([id, label]) =>
-    `<button data-act="tab" data-tab="${id}" class="${id === state.tab ? "on" : ""}">${esc(label)}</button>`).join("");
+    `<button data-act="tab" data-tab="${id}" class="${id === state.tab ? "on" : ""}" aria-current="${id === state.tab ? "page" : "false"}">${ICON[id]}<span>${esc(label)}</span></button>`).join("");
   const v = $("#view");
   if(!ready()){ v.innerHTML = loginHtml(); renderSheet(); return; }
+  state.v = state.data ? build() : null;
+  state.charts = {};
   const body = !state.data
-    ? `<p class="empty">${state.offline ? "Can't reach the database and nothing's saved on this device yet." : "Loading…"}</p>`
+    ? `<div class="empty">${wombat(72, "sleepy")}<div>${state.offline ? "Can't reach the database and nothing's saved on this phone yet." : "Loading…"}</div></div>`
     : VIEWS[state.tab]();
   v.innerHTML = bannerHtml() + body;
   renderSheet();
 }
 
 function bannerHtml(){
-  if(!state.offline || !state.data) return "";
-  return `<div class="banner">Offline: showing what was loaded ${state.at ? esc(ago(state.at)) : "earlier"}. Changes won't save until you're back online.</div>`;
+  let h = "";
+  if(state.offline && state.data) h += `<div class="banner">Offline: showing what was loaded ${state.at ? esc(ago(state.at)) : "earlier"}. Quick logs are kept on this phone and sent when you're back online.</div>`;
+  const n = state.out.length;
+  if(n && state.out.some(o => Date.now() - o.at > 15000)) h += `<div class="banner">${n} ${n === 1 ? "entry" : "entries"} waiting to send.<button class="linkbtn" data-act="flush">Send now</button></div>`;
+  return h;
 }
 
 function loginHtml(){
   return `<form class="card form login" data-form="login">
+  <div class="login-w">${wombat(84)}</div>
   <h2>Sign in</h2>
   <label>Code <input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>
     <button class="btn primary">Sign in</button>
@@ -516,25 +1091,134 @@ function loginHtml(){
   </form>`;
 }
 
-function renderSheet(){
-  const s = $("#sheet");
-  if(!state.sheet || !state.me){ s.hidden = true; s.innerHTML = ""; return; }
-  s.hidden = false;
-  let h = `<div class="sheet-card">
-    <div class="fhead"><strong>Signed in as ${esc(state.me.name)}</strong><button class="btn sm ghost" data-act="close-sheet">Close</button></div>`;
-  if(state.me.is_admin){
-    h += `<h3 class="ghd">Codes</h3>`;
-    h += state.roster
-      ? `<div class="group">${state.roster.map(r => `<div class="item"><span class="iname">${esc(r.name)}${r.is_admin ? `<span class="meta">admin</span>` : ""}</span><span class="mono">${esc(r.pin)}</span></div>`).join("")}</div>`
-      : `<p class="mute small">Loading…</p>`;
-    if(state.newCode) h += `<p class="banner">${esc(state.newCode.name)}'s code is <strong class="mono">${esc(state.newCode.pin)}</strong>. Send it to them.</p>`;
-    h += `<form class="form" data-form="member">
-      <label>Add someone <input name="name" maxlength="40" required autocomplete="off" placeholder="Name"></label>
-      <button class="btn primary">Add and make a code</button>
-    </form>`;
+// Sheets render from state.sheet.draft, never from the DOM, so a refresh
+// while one is open loses nothing.
+const SHEETS = {
+  account: () => {
+    let h = `<div class="fhead"><strong>Signed in as ${esc(state.me.name)}</strong>${closeBtn("Close")}</div>`;
+    if(state.out.length) h += `<p class="banner">${state.out.length} ${state.out.length === 1 ? "entry is" : "entries are"} saved on this phone and not sent yet.</p><button class="btn wide" data-act="flush">Send now</button>`;
+    h += `<h3 class="ghd">Air pressure</h3><p class="mute small">Pressure comes from Open-Meteo for ${esc(getLoc().name)}.</p>
+      <div class="acts"><button class="btn sm" data-act="loc-here">Use where I am</button><button class="btn sm" data-act="loc-london">Use London</button></div>`;
+    if(state.me.is_admin){
+      h += `<h3 class="ghd">Codes</h3>`;
+      h += state.roster
+        ? `<div class="group">${state.roster.map(r => `<div class="item"><span class="iname">${esc(r.name)}${r.is_admin ? `<span class="meta">admin</span>` : ""}</span><span class="mono">${esc(r.pin)}</span></div>`).join("")}</div>`
+        : `<p class="mute small">Loading…</p>`;
+      if(state.newCode) h += `<p class="banner">${esc(state.newCode.name)}'s code is <strong class="mono">${esc(state.newCode.pin)}</strong>. Send it to them.</p>`;
+      h += `<form class="form" data-form="member">
+        <label>Add someone <input name="name" maxlength="40" required autocomplete="off" placeholder="Name"></label>
+        <button class="btn primary">Add and make a code</button>
+      </form>`;
+    }
+    return h + `<button class="btn danger wide" data-act="signout">Sign out</button>`;
+  },
+
+  other: s => {
+    const recent = [...new Set(state.v.doses.filter(x => item(x.item).other).reverse().map(x => x.item))].slice(0, 8);
+    return `<div class="fhead"><strong>Log something else</strong>${closeBtn("Cancel")}</div>
+    <div class="form">
+      <p class="mute small" style="margin:0">Logged as taken now. Tap it afterwards to change the time.</p>
+      ${recent.length ? `<div class="pick">${recent.map(n => `<button type="button" data-act="other-log" data-name="${esc(n)}"><i class="dot"></i>${esc(n)}</button>`).join("")}</div>` : ""}
+      <label>What was it?<input data-f="name" maxlength="40" value="${esc(s.draft.name)}" placeholder="Ice pack, dark room, nap…" autocomplete="off"></label>
+      <button class="btn primary wide" data-act="other-log">Log it now</button>
+    </div>`;
+  },
+
+  dose: s => {
+    const dr = s.draft, t = dr.at ? londonMs(dr.at.slice(0, 10), dr.at.slice(11, 16)) : Date.now();
+    const near = state.v.attacks.filter(a => a.s <= t + 864e5 && (a.e ?? Date.now()) >= t - 864e5 || a.id === dr.attack);
+    return `<div class="fhead"><strong>${s.id ? "Edit medicine" : "Add medicine"}</strong>${closeBtn("Cancel")}</div>
+    <div class="form">
+      <div class="pick">${ITEMS.map(i => `<button type="button" class="${dr.item === i.k ? "on" : ""}" data-act="set" data-f="item" data-v="${i.k}"><i class="dot" style="--c:${colour(i.k)}"></i>${esc(i.label)}</button>`).join("")}<button type="button" class="${dr.item === "other" ? "on" : ""}" data-act="set" data-f="item" data-v="other">Other</button></div>
+      ${dr.item === "other" ? `<label>What was it?<input data-f="other" maxlength="40" value="${esc(dr.other)}" autocomplete="off"></label>` : ""}
+      <label>When<input type="datetime-local" data-f="at" data-re="1" value="${esc(dr.at)}"></label>
+      <label>Taken for<select data-f="attack"><option value="">Nothing in particular</option>${near.map(a => `<option value="${a.id}"${a.id === dr.attack ? " selected" : ""}>${esc(KIND[kindOf(a)] + " from " + whenLabel(a.started_at))}</option>`).join("")}</select></label>
+      <label>Note<input data-f="note" maxlength="500" value="${esc(dr.note)}" placeholder="Dose, whether it helped…" autocomplete="off"></label>
+      <button class="btn primary wide" data-act="save-sheet">Save</button>
+      ${s.id ? `<button class="btn danger wide" data-act="del-dose">Delete</button>` : ""}
+    </div>`;
+  },
+
+  attack: s => {
+    const dr = s.draft, logged = state.v.days.get(dr.start.slice(0, 10))?.triggers || [];
+    const title = s.ending ? "When did it end?" : s.id ? "Edit episode" : dr.kind === "headache" ? "Add a headache" : "Add a migraine";
+    return `<div class="fhead"><strong>${title}</strong>${closeBtn("Cancel")}</div>
+    <div class="form">
+      <div class="seg wide">${["migraine", "headache", "turned"].map(k => `<button type="button" class="${dr.kind === k ? "on" : ""}" data-act="set" data-f="kind" data-v="${k}">${k === "turned" ? "Headache → migraine" : cap(k)}</button>`).join("")}</div>
+      <label>Started<input type="datetime-local" data-f="start" value="${esc(dr.start)}"></label>
+      ${dr.kind === "turned" ? `<label>Became a migraine<input type="datetime-local" data-f="mig" value="${esc(dr.mig)}"></label>` : ""}
+      <div class="fhead"><span class="flabel">Ended</span><button type="button" class="btn sm${dr.going ? " on" : ""}" data-act="going">Still going</button></div>
+      ${dr.going ? "" : `<div class="crow"><input type="datetime-local" data-f="end" value="${esc(dr.end)}"><button type="button" class="btn sm" data-act="end-now">Now</button></div>`}
+      <span class="flabel">How bad</span>
+      <div class="seg wide">${SEVERITY.map(([v, l]) => `<button type="button" class="${dr.severity === v ? "on" : ""}" data-act="set" data-f="severity" data-v="${v}" data-num="1" data-toggle="1">${l}</button>`).join("")}</div>
+      <span class="flabel">What might have caused it?${logged.length ? " Dots mark triggers logged that day." : ""}</span>
+      ${chipGrid("causes", dr.causes, logged)}
+      <button class="btn primary wide" data-act="save-sheet">Save</button>
+      ${s.id ? `<button class="btn danger wide" data-act="del-attack">Delete</button>` : ""}
+    </div>`;
+  },
+
+  day: s => {
+    const dr = s.draft;
+    return `<div class="fhead"><strong>${esc(fmtDay(s.date))}</strong>${closeBtn("Cancel")}</div>
+    <div class="form">
+      <span class="flabel">Sleep the night before</span>
+      <div class="row2"><label>Went to bed<input type="time" data-f="bed" value="${esc(dr.bed)}"></label><label>Woke up<input type="time" data-f="wake" value="${esc(dr.wake)}"></label></div>
+      ${chipGrid("triggers", dr.triggers)}
+      ${dr.triggers.includes("stress") ? `<label>What's the stress?<input data-f="stress" maxlength="500" value="${esc(dr.stress)}" autocomplete="off"></label>` : ""}
+      <label>Time on screens (hours)<input type="number" inputmode="decimal" min="0" max="24" step="0.5" data-f="screen" value="${esc(dr.screen)}"></label>
+      <label>What we ate<textarea data-f="food" maxlength="2000" placeholder="Breakfast, lunch, dinner, snacks…">${esc(dr.food)}</textarea></label>
+      <label>Notes<textarea data-f="notes" maxlength="2000">${esc(dr.notes)}</textarea></label>
+      <button class="btn primary wide" data-act="save-sheet">Save</button>
+    </div>`;
   }
-  h += `<button class="btn danger wide" data-act="signout">Sign out</button></div>`;
-  s.innerHTML = h;
+};
+
+function renderSheet(){
+  const el = $("#sheet");
+  if(!state.sheet || !state.me || (!state.v && state.sheet.type !== "account")){ el.hidden = true; el.innerHTML = ""; return; }
+  const keep = el.querySelector(".sheet-card")?.scrollTop || 0;
+  el.hidden = false;
+  el.innerHTML = `<div class="sheet-card" role="dialog" aria-modal="true">${SHEETS[state.sheet.type](state.sheet)}</div>`;
+  el.querySelector(".sheet-card").scrollTop = keep;
+}
+function showSheet(s){ state.sheet = s; $("#sheet").innerHTML = ""; renderSheet(); }
+function closeSheet(){ state.sheet = null; renderSheet(); }
+
+function openDose(id, date, attack){
+  if(id){
+    const d = state.v.doses.find(x => x.id === id);
+    if(!d) return toast("That entry has gone.");
+    const custom = item(d.item).other;
+    return showSheet({ type:"dose", id, draft:{ item:custom ? "other" : d.item, other:custom ? d.item : "", at:toLocal(d.taken_at), attack:d.attack_id || "", note:d.note || "" } });
+  }
+  const a = attack ? state.v.attacks.find(x => x.id === attack) : null;
+  const at = a ? (a.e == null ? nowISO() : a.started_at) : defaultAt(date);
+  showSheet({ type:"dose", id:null, draft:{ item:"para", other:"", at:toLocal(at), attack:attack || "", note:"" } });
+}
+function openAttack(id, date, kind, ending){
+  if(id){
+    const a = state.v.attacks.find(x => x.id === id);
+    if(!a) return toast("That entry has gone.");
+    return showSheet({ type:"attack", id, seen:a.updated_at, ending:!!ending, draft:{
+      kind:kindOf(a), start:toLocal(a.started_at), mig:a.migraine_at ? toLocal(a.migraine_at) : "",
+      end:a.ended_at ? toLocal(a.ended_at) : ending ? toLocal(nowISO()) : "", going:ending ? false : a.e == null,
+      severity:a.severity ?? null, causes:[...a.causes] } });
+  }
+  const start = defaultAt(date), s = +new Date(start), past = s + 3 * 3600e3 < Date.now();
+  showSheet({ type:"attack", id:null, seen:null, draft:{ kind, start:toLocal(start), mig:"", end:past ? toLocal(new Date(s + 3 * 3600e3).toISOString()) : "", going:!past, severity:null, causes:[] } });
+}
+function openDay(date){
+  const d = state.v.days.get(date);
+  showSheet({ type:"day", date, seen:d?.updated_at ?? null, draft:{ bed:hm(d?.bed_time), wake:hm(d?.wake_time), triggers:[...(d?.triggers || [])], stress:d?.stress || "", screen:d?.screen_hours ?? "", food:d?.food || "", notes:d?.notes || "" } });
+}
+function deleteDose(id){
+  if(!confirm("Delete this entry?")) return;
+  closeSheet(); removeAdd("add_dose", "del_dose", id); toast("Deleted.");
+}
+function deleteAttack(id){
+  if(!confirm("Delete this episode? Medicines logged with it stay in the log.")) return;
+  closeSheet(); removeAdd("add_attack", "del_attack", id); toast("Deleted.");
 }
 
 async function loadRoster(){
@@ -544,28 +1228,114 @@ async function loadRoster(){
 }
 
 /* ---------- 5. Events ---------- */
+const SAVE = {
+  dose: btn => {
+    const s = state.sheet, dr = s.draft, name = dr.item === "other" ? normItem(dr.other || "") : dr.item;
+    if(!name) return toast("Say what it was.");
+    if(!dr.at) return toast("Pick a time.");
+    const args = { p_item:name, p_taken_at:fromLocal(dr.at), p_attack:dr.attack || null, p_note:dr.note.trim() || null };
+    if(+new Date(args.p_taken_at) > Date.now() + 60000) return toast("That time is in the future.");
+    if(!s.id){ closeSheet(); enqueue({ fn:"add_dose", what:item(name).label, args:{ p_id:uuid(), ...args } }); toast("Saved."); return; }
+    const op = pendingOp("add_dose", s.id);
+    if(op){ Object.assign(op.args, args); saveOut(); closeSheet(); render(); flush(); return; }
+    write("dose:" + s.id, () => rpc("save_dose", { p_id:s.id, ...args }), btn, closeSheet);
+  },
+  attack: btn => {
+    const s = state.sheet, dr = s.draft, at = v => v ? +new Date(v) : null;
+    if(!dr.start) return toast("Pick when it started.");
+    const st = fromLocal(dr.start);
+    const mig = dr.kind === "migraine" ? st : dr.kind === "turned" && dr.mig ? fromLocal(dr.mig) : null;
+    if(dr.kind === "turned" && !mig) return toast("Pick when it became a migraine.");
+    const end = dr.going ? null : dr.end ? fromLocal(dr.end) : null;
+    if(!dr.going && !end) return toast("Pick when it ended, or tap Still going.");
+    if(end && at(end) < at(st)) return toast("It ends before it starts.");
+    if(mig && (at(mig) < at(st) || (end && at(mig) > at(end)))) return toast("The migraine time must be between the start and the end.");
+    if(Math.max(at(st), at(mig) || 0, at(end) || 0) > Date.now() + 60000) return toast("That's in the future.");
+    const args = { p_started_at:st, p_migraine_at:mig, p_ended_at:end, p_severity:dr.severity, p_causes:dr.causes };
+    if(!s.id){ closeSheet(); enqueue({ fn:"add_attack", what:"the " + (mig ? "migraine" : "headache"), args:{ p_id:uuid(), ...args } }); toast("Saved."); return; }
+    const op = pendingOp("add_attack", s.id);
+    if(op){ Object.assign(op.args, args); dropOps("escalate", s.id); saveOut(); closeSheet(); render(); flush(); return; }
+    if(state.out.some(o => o.fn === "add_attack" && o.args.p_id === s.id)) return toast("Still sending: try again in a moment.");
+    write("attack:" + s.id, async () => { await rpc("save_attack", { p_id:s.id, p_seen:s.seen, ...args }); dropOps("escalate", s.id); }, btn, closeSheet);
+  },
+  day: btn => {
+    const s = state.sheet, dr = s.draft, scr = String(dr.screen ?? "").trim();
+    if(scr && !(Number(scr) >= 0 && Number(scr) <= 24)) return toast("Screen time is 0 to 24 hours.");
+    const fields = { bed_time:dr.bed, wake_time:dr.wake, triggers:dr.triggers, stress:dr.triggers.includes("stress") ? dr.stress : "", screen_hours:scr, food:dr.food, notes:dr.notes };
+    write("day:" + s.date, () => rpc("save_day", { p_day:s.date, p_seen:s.seen, p_fields:fields }), btn, () => { closeSheet(); state.sleep = null; });
+  }
+};
+
 document.addEventListener("click", e => {
-  if(e.target.id === "sheet"){ state.sheet = false; renderSheet(); return; }
+  if(e.target.id === "sheet"){ closeSheet(); return; }
   const b = e.target.closest("[data-act]");
   if(!b) return;
-  const id = b.dataset.id;
+  const id = b.dataset.id, find = () => state.v?.attacks.find(a => a.id === id), s = state.sheet;
   switch(b.dataset.act){
     case "tab": state.tab = b.dataset.tab; LS.set(K.tab, state.tab); render(); window.scrollTo(0,0); break;
     case "toggle": state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); break;
-    case "pick": {
-      const hold = b.closest(".hold"), inp = hold?.querySelector("[data-suggest]");
-      if(!inp) break;
-      inp.value = b.dataset.name;
-      hold.querySelector(".sugg")?.remove();
-      ONPICK[inp.dataset.suggest]?.(inp, b.dataset.name);
-      break;
-    }
+    case "toast": { const f = toastActs[+b.dataset.i]; $("#toast").classList.remove("show"); f?.(); break; }
     case "who":
-      state.sheet = true; state.newCode = null; state.roster = null; renderSheet();
+      state.newCode = null; state.roster = null; showSheet({ type:"account" });
       if(state.me.is_admin) loadRoster();
       break;
-    case "close-sheet": state.sheet = false; renderSheet(); break;
-    case "signout": signOut(); break;
+    case "close-sheet": closeSheet(); break;
+    case "signout":
+      if(state.out.length && !confirm(`${state.out.length} ${state.out.length === 1 ? "entry hasn't" : "entries haven't"} been sent yet and will be lost. Sign out anyway?`)) break;
+      closeSheet(); signOut(); break;
+    case "flush": flush(); toast("Sending…"); break;
+    case "loc-here":
+      if(!navigator.geolocation){ toast("This phone can't share its location."); break; }
+      navigator.geolocation.getCurrentPosition(p => {
+        LS.set(K.loc, JSON.stringify({ lat:+p.coords.latitude.toFixed(1), lon:+p.coords.longitude.toFixed(1), name:"where you are" }));
+        loadPressure(true); renderSheet(); toast("Pressure now follows where you are.");
+      }, () => toast("Couldn't get your location."), { timeout:15000, maximumAge:3600000 });
+      break;
+    case "loc-london": LS.del(K.loc); loadPressure(true); renderSheet(); toast("Pressure is for London."); break;
+    case "dose": logDose(b.dataset.k); break;
+    case "other": showSheet({ type:"other", draft:{ name:"" } }); break;
+    case "other-log": {
+      const n = (b.dataset.name || s?.draft?.name || "").trim();
+      if(!n){ toast("Say what it was."); break; }
+      closeSheet(); logDose(normItem(n)); break;
+    }
+    case "migraine-now": migraineNow(); break;
+    case "headache-now": headacheNow(); break;
+    case "over": openAttack(id, null, null, true); break;
+    case "turn": { const a = find(); if(a) escalate(a); break; }
+    case "sev": { const a = find(), v = +b.dataset.v; if(a) patchAttack(a, { p_severity:a.severity === v ? null : v }, b); break; }
+    case "edit-attack": openAttack(id); break;
+    case "edit-dose": openDose(id); break;
+    case "add-attack": openAttack(null, b.dataset.date, b.dataset.kind); break;
+    case "add-dose": openDose(null, b.dataset.date, b.dataset.attack); break;
+    case "edit-day": openDay(b.dataset.date); break;
+    case "note": postNote(id, b); break;
+    case "del-note": if(confirm("Delete this note?")) write("note:" + id, () => rpc("del_note", { p_id:id }), b); break;
+    case "sleep-edit": state.sleepEdit = true; state.sleep = null; render(); break;
+    case "sleep-save": saveSleep(b); break;
+    case "month": state.month = shiftMonth(state.month, +b.dataset.d); render(); break;
+    case "smonth": state.statMonth = shiftMonth(state.statMonth, +b.dataset.d); render(); break;
+    case "cal-day": state.day = b.dataset.date; render(); break;
+    case "cal-today": state.day = today(); state.month = state.day.slice(0, 7); render(); break;
+    case "set": {
+      if(!s?.draft) break;
+      let v = b.dataset.num ? +b.dataset.v : b.dataset.v;
+      if(b.dataset.toggle && s.draft[b.dataset.f] === v) v = null;
+      s.draft[b.dataset.f] = v;
+      if(b.dataset.f === "kind" && v === "turned" && !s.draft.mig) s.draft.mig = s.draft.start;
+      renderSheet(); break;
+    }
+    case "chip": {
+      if(!s?.draft) break;
+      const arr = s.draft[b.dataset.f], i = arr.indexOf(b.dataset.v);
+      i < 0 ? arr.push(b.dataset.v) : arr.splice(i, 1);
+      renderSheet(); break;
+    }
+    case "going": { const dr = s.draft; dr.going = !dr.going; if(!dr.going && !dr.end) dr.end = toLocal(nowISO()); renderSheet(); break; }
+    case "end-now": s.draft.end = toLocal(nowISO()); renderSheet(); break;
+    case "save-sheet": SAVE[s.type](b); break;
+    case "del-dose": deleteDose(s.id); break;
+    case "del-attack": deleteAttack(s.id); break;
   }
 });
 
@@ -588,32 +1358,45 @@ document.addEventListener("submit", e => {
   }
 });
 
-document.addEventListener("input", e => {
-  if(e.target.matches("[data-suggest]")){ suggest(e.target); keepInView(e.target); }
-});
-document.addEventListener("focusin", e => {
-  if(!e.target.matches("[data-suggest]")) return;
-  suggest(e.target);
-  setTimeout(() => keepInView(e.target), 350);
-});
-window.visualViewport?.addEventListener("resize", () => {
-  const a = document.activeElement;
-  if(a?.matches("[data-suggest]")) keepInView(a);
-});
-// A tap on a dropdown row mustn't take focus from the box; the list goes
-// once the box has lost focus and the tap has landed.
-document.addEventListener("mousedown", e => { if(e.target.closest(".sugg")) e.preventDefault(); });
-document.addEventListener("focusout", e => {
-  const inp = e.target;
-  if(inp.matches("[data-suggest]")) setTimeout(() => { if(document.activeElement !== inp) inp.parentElement?.querySelector(".sugg")?.remove(); }, 300);
-});
+// Typing goes straight into drafts, so re-renders never lose it.
+function keep(t){
+  if(t.dataset.f && state.sheet?.draft && t.closest("#sheet")){ state.sheet.draft[t.dataset.f] = t.value; return true; }
+  if(t.dataset.sleep){ state.sleep = state.sleep || {}; state.sleep[t.dataset.sleep] = t.value; }
+  else if(t.dataset.note) state.note[t.dataset.note] = t.value;
+  return false;
+}
+document.addEventListener("input", e => keep(e.target));
+document.addEventListener("change", e => { if(keep(e.target) && e.target.dataset.re) renderSheet(); });
 
-document.addEventListener("visibilitychange", () => { if(!document.hidden && ready()) load(); });
+// Charts: a tap or drag reads the nearest point; bars read their data-tip.
+function chartAt(e){
+  const svg = e.target.closest?.("svg[data-chart]"), c = svg && state.charts[svg.dataset.chart];
+  if(!c) return;
+  const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * c.W;
+  const p = c.pts[nearest(c.pts, c.t0 + (vx - c.L) / (c.W - c.L - c.R) * (c.t1 - c.t0))];
+  const xh = svg.querySelector(".xh"), px = c.x(p[0]).toFixed(1);
+  xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
+  const ro = svg.closest(".chart")?.querySelector(".readout");
+  if(ro){ ro.textContent = c.fmt(p); ro.classList.remove("mute"); }
+}
+function tipAt(e){
+  const t = e.target.closest?.("[data-tip]"), ro = t?.closest(".chart")?.querySelector(".readout");
+  if(ro){ ro.textContent = t.dataset.tip; ro.classList.remove("mute"); }
+}
+document.addEventListener("pointermove", chartAt);
+document.addEventListener("pointerdown", e => { chartAt(e); tipAt(e); });
+document.addEventListener("pointerover", tipAt);
+
+document.addEventListener("visibilitychange", () => { if(!document.hidden && ready()){ load(); loadPressure(); } });
+window.addEventListener("online", () => { if(ready()) flush(); });
 setInterval(() => { if(ready() && !document.hidden && !typing()) load(); }, 5 * 60 * 1000);
+setInterval(() => { if(ready() && state.data && !document.hidden && !typing() && !state.sheet) render(); }, 60 * 1000);
 
 /* ---------- 6. Boot ---------- */
+$(".logo").innerHTML = wombat(30);
 render();
-if(ready()) load();
+if(ready()){ load(); loadPressure(); }
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
