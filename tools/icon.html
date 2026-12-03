@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Migraine Tracker icons</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#1b1426;color:#eee;padding:20px}
+canvas{border-radius:22%;margin:8px 8px 0 0}
+a{color:#c9b6ff;display:inline-block;margin:6px 0 14px}
+</style>
+</head>
+<body>
+<h1>App icons</h1>
+<p>Choose the photo, then save each PNG into the repo root, replacing the old one, and commit.</p>
+<input type="file" accept="image/*" id="pick">
+<div id="out"></div>
+<script>
+const BG = "#000";
+const PAD = 0.04;
+const out = document.getElementById("out");
+document.getElementById("pick").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    out.textContent = "";
+    for(const size of [180, 192, 512]){
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const g = c.getContext("2d");
+      g.fillStyle = BG;
+      g.fillRect(0, 0, size, size);
+      g.imageSmoothingQuality = "high";
+      const room = size * (1 - 2 * PAD);
+      const k = Math.min(room / img.naturalWidth, room / img.naturalHeight);
+      const w = img.naturalWidth * k, h = img.naturalHeight * k;
+      g.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      c.style.width = c.style.height = Math.min(size, 180) + "px";
+      const a = document.createElement("a");
+      a.download = `icon-${size}.png`;
+      a.textContent = `Save icon-${size}.png`;
+      c.toBlob(b => { a.href = URL.createObjectURL(b); }, "image/png");
+      const box = document.createElement("div");
+      box.append(c, document.createElement("br"), a);
+      out.append(box);
+    }
+  };
+  img.onerror = () => { out.textContent = "That file isn't an image this browser can open."; };
+  img.src = URL.createObjectURL(file);
+});
+</script>
+</body>
+</html>

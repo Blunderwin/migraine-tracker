@@ -44,7 +44,7 @@ KEYWORDS: GitHub Pages, static, no build, Supabase, project ref, deploy, sw.js, 
 - index.html is the whole app: no framework, no build, no dependencies.
   GitHub Pages serves main as-is; deploy = push to main (`ship`).
 - Alongside it: sw.js (service worker), manifest.webmanifest, and the
-  icon PNGs made by tools/icon.mjs (§8 (Look & Feel)).
+  icon PNGs made by tools/icon.html (§8 (Look & Feel)).
 - sw.js saves the page, manifest and icons on install, then is network
   first for this site, Google Fonts and the wombat photos on
   upload.wikimedia.org, falling back to the cached copy after 5s or
@@ -175,7 +175,7 @@ here, newest last: date, label, objects created, changed or dropped.
 
 ════════════════════════════════════════════════════════════
 §6  TOOLING: BOLITHO, GIT, SURFACES, SECRETS
-KEYWORDS: bolitho, projects.lua, prefix, migraine-tracker, app-kit, github-personal, ssh, includeIf, anon key, service_role, repository secrets, tools/icon.mjs
+KEYWORDS: bolitho, projects.lua, prefix, migraine-tracker, app-kit, github-personal, ssh, includeIf, anon key, service_role, repository secrets, tools/icon.html
 ════════════════════════════════════════════════════════════
 - Made with app-kit (~/app-kit/new-app), which did the whole setup below.
 - Bolitho resolves `migraine-tracker/<path>` through its project map:
@@ -186,9 +186,11 @@ KEYWORDS: bolitho, projects.lua, prefix, migraine-tracker, app-kit, github-perso
   in from ~/.config/app-kit.conf; never send a key change through
   bolitho. For the same reason index.html is never regenerated whole:
   big changes come as hunks that leave CONFIG alone.
-- tools/icon.mjs (node, no dependencies) redraws icon-180/192/512.png
-  from its own drawn wombat (the in-app wombats are photos, §8 (Look &
-  Feel)); run it from the repo root and commit the PNGs.
+- tools/icon.html makes icon-180/192/512.png from any photo you pick
+  (§8 (Look & Feel)): open it in a browser, choose the photo, save each
+  PNG over the old one in the repo root, commit. The photo itself is
+  never committed. A browser page because node can't decode a JPEG
+  without a dependency.
 - Git: ~/migraine-tracker, remote git@github-personal:Blunderwin/migraine-tracker.git.
   ~/.gitconfig includeIf for ~/migraine-tracker/ loads the personal identity.
   main was pushed first so it's GitHub's default branch; work happens on
@@ -255,9 +257,13 @@ KEYWORDS: theme, tokens, dark only, purple, --purple, --lilac, --acc, --on-acc, 
   sign-in, empty states, the sleep card and the daily wombat fact
   (FACTS). The account sheet credits every photo (CC BY / BY-SA need
   it); any new photo needs a credit too. sw.js caches them for offline;
-  until one loads the circle is plain brown. The app icon is still the
-  drawn wombat (tools/icon.mjs) on --chrome-ish purple.
-  History: until 2026-12 the in-app wombats were drawn SVGs.
+  until one loads the circle is plain brown.
+- App icon: a photo of a toy wombat, the whole wombat fitted inside the
+  square on black (BG, PAD in tools/icon.html); iOS rounds the corners.
+  Made by tools/icon.html (§6 (Tooling)); the source photo is not in
+  the repo.
+  History: a drawn SVG (tools/icon.mjs, deleted) until 2026-12, then
+  briefly the Maria Island joey photo.
 - Sheet: bottom sheet with .fhead (title left, Cancel or Close right).
   Only the account sheet closes on a backdrop tap; the others need
   Cancel, so a stray tap never loses a draft. Toast above the tab bar,
